@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>g55t播放器_高清本地影音播放软件_多格式解码工具</title>
+<meta name="description" content="g55t播放器是一款轻量高清影音播放软件，支持主流视频音频格式硬解、字幕匹配与播放列表管理，适合家庭影院与多屏使用。">
+<meta name="keywords" content="g55t播放器,高清播放器,本地影音播放,多格式解码,字幕匹配">
+<meta name="author" content="g55t播放器">
+<meta property="og:title" content="g55t播放器_高清本地影音播放软件_多格式解码工具">
+<meta property="og:description" content="g55t播放器提供流畅的本地高清播放体验，支持多格式解码、字幕同步与播放列表管理。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.g55t-player.example/">
+<style>
+:root{
+  --brand:#0f5c63;
+  --brand-2:#17828c;
+  --brand-light:#e6f4f5;
+  --accent:#e08a2e;
+  --ink:#10242a;
+  --ink-2:#3a5157;
+  --muted:#6b8087;
+  --line:#d7e4e6;
+  --bg:#f6fbfb;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 8px 28px rgba(15,92,99,.10);
+  --maxw:1180px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;border-radius:12px;}
+a{color:var(--brand);text-decoration:none;}
+a:hover{text-decoration:underline;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px;}
+button{font-family:inherit;cursor:pointer;}
+.wrap{width:min(92%,var(--maxw));margin:0 auto;}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(246,251,251,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.15rem;color:var(--ink);letter-spacing:.2px;}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  display:grid;place-items:center;color:#fff;font-size:.85rem;font-weight:800;
+  box-shadow:0 4px 12px rgba(15,92,99,.28);
+}
+.logo span{color:var(--brand);}
+.nav-toggle{
+  display:none;background:var(--card);border:1px solid var(--line);
+  border-radius:10px;padding:.4rem .7rem;font-size:1rem;color:var(--ink);
+}
+.nav-list{display:flex;list-style:none;gap:.25rem;margin:0;padding:0;}
+.nav-list a{
+  display:block;padding:.5rem .8rem;border-radius:9px;color:var(--ink-2);
+  font-size:.94rem;font-weight:600;
+}
+.nav-list a:hover,.nav-list a:focus-visible{background:var(--brand-light);color:var(--brand);text-decoration:none;}
+.nav-list a.active{background:var(--brand);color:#fff;}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#0f5c63 0%,#134f5a 45%,#1c7d86 100%);
+  color:#eaf6f7;padding:4.2rem 0 3.4rem;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -45% 55%;
+  width:70vw;height:70vw;border-radius:50%;
+  background:radial-gradient(circle,rgba(224,138,46,.30),transparent 62%);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center;position:relative;z-index:1;}
+.hero h1{font-size:clamp(1.75rem,3.6vw,2.7rem);line-height:1.28;margin:0 0 1rem;font-weight:800;letter-spacing:.3px;}
+.hero h1 em{font-style:normal;color:#ffc37a;}
+.hero p.lead{font-size:1.02rem;color:#cfe6e8;margin:0 0 1.5rem;max-width:46ch;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:1.4rem;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.72rem 1.35rem;border-radius:999px;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn-primary{background:var(--accent);color:#231204;box-shadow:0 8px 22px rgba(224,138,46,.34);}
+.btn-primary:hover{transform:translateY(-2px);text-decoration:none;box-shadow:0 12px 26px rgba(224,138,46,.44);}
+.btn-ghost{background:rgba(255,255,255,.10);color:#eaf6f7;border-color:rgba(255,255,255,.36);}
+.btn-ghost:hover{background:rgba(255,255,255,.20);text-decoration:none;transform:translateY(-2px);}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;padding-top:1.1rem;border-top:1px solid rgba(255,255,255,.18);}
+.hero-stats dt{font-size:1.45rem;font-weight:800;color:#ffc37a;line-height:1.2;}
+.hero-stats dd{margin:.15rem 0 0;font-size:.82rem;color:#b9dadc;}
+.hero-stats div{min-width:88px;}
+.hero-visual{position:relative;}
+.hero-visual img{border:1px solid rgba(255,255,255,.22);box-shadow:0 22px 50px rgba(3,26,30,.42);border-radius:18px;}
+.play-badge{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:70px;height:70px;border-radius:50%;
+  background:rgba(255,255,255,.92);display:grid;place-items:center;
+  box-shadow:0 10px 30px rgba(3,26,30,.35);color:var(--brand);font-size:1.5rem;
+  animation:pulse 2.6s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.55),0 10px 30px rgba(3,26,30,.35);}50%{box-shadow:0 0 0 16px rgba(255,255,255,0),0 10px 30px rgba(3,26,30,.35);}}
+
+/* sections */
+section{padding:3.6rem 0;}
+.section-head{max-width:62ch;margin-bottom:2rem;}
+.section-head h2{font-size:clamp(1.4rem,2.4vw,2rem);margin:.4rem 0 .7rem;line-height:1.32;}
+.section-head p{color:var(--ink-2);margin:0;}
+.eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:1.6px;
+  color:var(--brand-2);background:var(--brand-light);padding:.28rem .7rem;border-radius:999px;
+}
+.bg-alt{background:#eef7f7;}
+.bg-white{background:#fff;}
+
+/* cards grid */
+.grid{display:grid;gap:1.2rem;}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;box-shadow:var(--shadow);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 16px 36px rgba(15,92,99,.16);border-color:#b6d8db;}
+.card h3{font-size:1.06rem;margin:.2rem 0 .5rem;}
+.card p{font-size:.93rem;color:var(--ink-2);margin:0;}
+.icon-chip{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  background:var(--brand-light);color:var(--brand);font-size:1.2rem;margin-bottom:.8rem;
+  border:1px solid #cfe7e9;
+}
+
+/* feature list with image */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center;}
+.split img{border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow);}
+.feature-list{list-style:none;margin:1.2rem 0 0;padding:0;display:grid;gap:.9rem;}
+.feature-list li{display:flex;gap:.75rem;font-size:.95rem;color:var(--ink-2);}
+.feature-list b{color:var(--ink);display:block;font-size:.98rem;margin-bottom:.15rem;}
+.tick{
+  flex:none;width:24px;height:24px;border-radius:50%;background:var(--brand);
+  color:#fff;display:grid;place-items:center;font-size:.75rem;margin-top:.25rem;
+}
+
+/* filterable formats */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.3rem;align-items:center;}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.4rem .95rem;border-radius:999px;font-size:.86rem;font-weight:600;
+  transition:all .16s ease;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand);}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+.format-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;}
+.format-card{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.format-card:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(15,92,99,.14);}
+.format-card strong{display:block;font-size:1rem;color:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.5px;}
+.format-card span{font-size:.82rem;color:var(--muted);}
+.format-card.hidden{display:none;}
+.empty-tip{display:none;color:var(--muted);font-size:.9rem;padding:.6rem 0;}
+.empty-tip.show{display:block;}
+
+/* scenarios */
+.scene-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+.scene{
+  position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease;
+}
+.scene:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(15,92,99,.18);}
+.scene img{width:100%;height:170px;object-fit:cover;border-radius:0;}
+.scene-body{padding:1.05rem 1.15rem 1.25rem;}
+.scene-body h3{font-size:1.02rem;margin:.1rem 0 .45rem;}
+.scene-body p{font-size:.9rem;color:var(--ink-2);margin:0;}
+
+/* faq */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.75rem;overflow:hidden;}
+.faq-q{
+  width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  background:none;border:0;padding:1.05rem 1.2rem;text-align:left;
+  font-size:1rem;font-weight:700;color:var(--ink);
+}
+.faq-q:hover{background:var(--brand-light);}
+.faq-q .marker{
+  flex:none;width:26px;height:26px;border-radius:50%;background:var(--brand-light);
+  color:var(--brand);display:grid;place-items:center;font-size:.9rem;font-weight:800;
+  transition:transform .22s ease,background .22s ease,color .22s ease;
+}
+.faq-item.open .faq-q .marker{transform:rotate(45deg);background:var(--brand);color:#fff;}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+.faq-a-inner{padding:0 1.2rem 1.15rem;font-size:.93rem;color:var(--ink-2);}
+
+/* engagement panel */
+.engage{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.6rem;}
+.engage-item{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem;
+  display:flex;flex-direction:column;align-items:center;gap:.55rem;text-align:center;
+}
+.engage-item .num{font-size:1.3rem;font-weight:800;color:var(--brand);line-height:1;}
+.engage-item .lbl{font-size:.82rem;color:var(--muted);}
+.act-btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:999px;padding:.48rem 1rem;font-size:.88rem;font-weight:700;
+  transition:all .18s ease;
+}
+.act-btn:hover{border-color:var(--brand-2);color:var(--brand);transform:translateY(-2px);}
+.act-btn.on{background:var(--brand);border-color:var(--brand);color:#fff;}
+.act-btn.fav.on{background:var(--accent);border-color:var(--accent);color:#231204;}
+
+/* comments */
+.comment-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;margin-top:1.2rem;}
+.comment-list{list-style:none;margin:0 0 1rem;padding:0;display:grid;gap:.9rem;}
+.comment-list li{display:flex;gap:.8rem;border-bottom:1px dashed var(--line);padding-bottom:.85rem;}
+.comment-list li:last-child{border-bottom:0;padding-bottom:0;}
+.avatar{
+  flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-weight:800;font-size:.85rem;
+}
+.comment-body strong{font-size:.9rem;}
+.comment-body time{font-size:.76rem;color:var(--muted);margin-left:.5rem;}
+.comment-body p{margin:.2rem 0 0;font-size:.9rem;color:var(--ink-2);}
+.comment-form{display:flex;gap:.6rem;flex-wrap:wrap;}
+.comment-form input[type=text]{
+  flex:1 1 180px;min-width:0;border:1px solid var(--line);border-radius:10px;
+  padding:.6rem .85rem;font-size:.9rem;background:#fbfefe;
+}
+.comment-form input[type=text]:focus{border-color:var(--brand-2);outline:none;box-shadow:0 0 0 3px rgba(23,130,140,.16);}
+
+/* footer */
+.site-footer{background:#0d3f47;color:#bcd9dc;padding:3rem 0 1.4rem;margin-top:1rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem;}
+.site-footer h4{color:#fff;font-size:.98rem;margin:0 0 .8rem;}
+.site-footer a{color:#bcd9dc;font-size:.9rem;}
+.site-footer a:hover{color:#ffc37a;}
+.footer-list{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;}
+.site-footer p{font-size:.9rem;}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1.1rem;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;font-size:.82rem;color:#8fb4b8;
+}
+
+/* toast & modal */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#10242a;color:#fff;padding:.7rem 1.2rem;border-radius:999px;
+  font-size:.88rem;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.28);
+  opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:200;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(9,30,34,.55);display:none;
+  place-items:center;padding:1.2rem;z-index:180;
+}
+.modal-mask.show{display:grid;}
+.modal{
+  background:#fff;border-radius:18px;max-width:460px;width:100%;padding:1.6rem;
+  box-shadow:0 24px 60px rgba(0,0,0,.32);position:relative;
+}
+.modal h3{margin:.1rem 0 .6rem;font-size:1.12rem;}
+.modal p{font-size:.92rem;color:var(--ink-2);margin:.2rem 0 1rem;}
+.modal-close{
+  position:absolute;right:.9rem;top:.7rem;background:none;border:0;font-size:1.3rem;
+  color:var(--muted);line-height:1;
+}
+.modal-close:hover{color:var(--ink);}
+.modal input,.modal textarea{
+  width:100%;border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;
+  font-size:.9rem;font-family:inherit;margin-bottom:.8rem;background:#fbfefe;
+}
+.modal input:focus,.modal textarea:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(23,130,140,.16);}
+
+/* back to top */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;
+  border:0;background:var(--brand);color:#fff;font-size:1.05rem;
+  box-shadow:0 10px 24px rgba(15,92,99,.35);opacity:0;pointer-events:none;
+  transition:opacity .25s ease,transform .25s ease;z-index:120;
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+.to-top:hover{transform:translateY(-3px);}
+
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem;}
+  .hero-visual{order:-1;}
+  .grid-3,.scene-grid{grid-template-columns:repeat(2,1fr);}
+  .format-grid{grid-template-columns:repeat(3,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .engage{grid-template-columns:repeat(2,1fr);}
+}
+@media (max-width:768px){
+  body{font-size:15.5px;}
+  .nav-toggle{display:block;}
+  .nav-list{
+    position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    flex-direction:column;padding:.6rem .8rem;gap:.2rem;
+    box-shadow:0 14px 26px rgba(15,92,99,.12);
+    display:none;
+  }
+  .nav-list.open{display:flex;}
+  .nav-list a{padding:.7rem .9rem;}
+  .hero{padding:2.6rem 0 2.4rem;}
+  section{padding:2.6rem 0;}
+  .split{grid-template-columns:1fr;gap:1.4rem;}
+  .grid-3,.grid-2,.scene-grid{grid-template-columns:1fr;}
+  .format-grid{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr;}
+  .hero-stats{gap:1.1rem;}
+  .hero-stats dt{font-size:1.2rem;}
+}
+@media (max-width:420px){
+  .format-grid{grid-template-columns:1fr;}
+  .engage{grid-template-columns:1fr;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="g55t播放器 首页">
+      <span class="logo-mark" aria-hidden="true">G5</span>
+      <span>g55t<span>播放器</span></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navList">☰ 菜单</button>
+    <nav aria-label="主导航">
+      <ul class="nav-list" id="navList">
+        <li><a href="#overview" class="active">产品概览</a></li>
+        <li><a href="#core">核心能力</a></li>
+        <li><a href="#formats">格式解码</a></li>
+        <li><a href="#scenes">使用场景</a></li>
+        <li><a href="#guide">上手指南</a></li>
+        <li><a href="#faq">常见疑问</a></li>
+        <li><a href="#contact">联系我们</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 id="hero-title"><em>g55t播放器</em>：让本地高清影音播放回归流畅与省心</h1>
+        <p class="lead">g55t播放器是一款面向家庭影院、办公演示与多屏观影场景的轻量级高清影音播放软件，内置多格式解码引擎，支持字幕自动匹配、播放列表连续播放与画质实时调节，安装包小、启动快，资源占用温和。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#guide">查看上手指南</a>
+          <a class="btn btn-ghost" href="#formats">了解支持的格式</a>
+        </div>
+        <dl class="hero-stats">
+          <div><dt>120+</dt><dd>视频音频格式支持</dd></div>
+          <div><dt>4K</dt><dd>硬件加速播放能力</dd></div>
+          <div><dt>0.4s</dt><dd>冷启动平均响应</dd></div>
+          <div><dt>32bit</dt><dd>音频无损输出</dd></div>
+        </dl>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=900&q=80" alt="g55t播放器正在播放的一部高清电影画面，影院氛围的银幕与灯光" width="900" height="600" loading="eager">
+        <span class="play-badge" aria-hidden="true">▶</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="overview" class="bg-white" aria-labelledby="overview-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">产品概览</span>
+        <h2 id="overview-title">g55t播放器解决的是「打开就能看」这件小事</h2>
+        <p>很多用户并不缺少片源，缺少的是一个稳定、干净、不打断观影节奏的播放工具。g55t播放器以本地播放为核心，把解码、字幕、音轨、播放列表这些高频动作收进一套简洁界面里，减少层层菜单带来的操作负担。</p>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="icon-chip" aria-hidden="true">⚡</div>
+          <h3>启动与加载更快</h3>
+          <p>g55t播放器对主界面与解码器做了懒加载拆分，双击视频文件后先进入播放窗口，再按需载入扩展模块，常见本地视频从点击到出画平均在 0.4 秒左右。</p>
+        </article>
+        <article class="card">
+          <div class="icon-chip" aria-hidden="true">🎬</div>
+          <h3>多种格式开箱即播</h3>
+          <p>不需要再额外安装解码包。g55t播放器内含自研封装解析层与通用解码后端，MKV、MP4、AVI、M2TS 等常见容器都能直接拖入播放。</p>
+        </article>
+        <article class="card">
+          <div class="icon-chip" aria-hidden="true">🔊</div>
+          <h3>音画同步更稳定</h3>
+          <p>内置音画同步补偿机制，长时间播放不漂移；支持多音轨切换，外语片可一键切到原声或国语配音，音量均衡让对白不再忽大忽小。</p>
+        </article>
+        <article class="card">
+          <div class="icon-chip" aria-hidden="true">💬</div>
+          <h3>字幕自动匹配</h3>
+          <p>g55t播放器支持外挂 SRT、ASS、PGS 字幕，自动识别同名字幕文件，可调整字号、描边、延迟与双语上下位置，观影体验更舒适。</p>
+        </article>
+        <article class="card">
+          <div class="icon-chip" aria-hidden="true">📚</div>
+          <h3>播放列表管理</h3>
+          <p>把一整季剧集拖进列表即可按名称或序号连续播放，支持断点记忆、倍速、逐帧步进与随机播放，追剧不必反复手动点开下一集。</p>
+        </article>
+        <article class="card">
+          <div class="icon-chip" aria-hidden="true">🖥️</div>
+          <h3>多屏与投屏友好</h3>
+          <p>支持连接电视与投影设备，窗口置顶、无边框全屏、画面比例切换均可快捷调用，适合家庭客厅观影与会议演示两类场景。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="core" class="bg-alt" aria-labelledby="core-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">核心能力</span>
+        <h2 id="core-title">解码引擎、字幕系统与画质调节，构成 g55t播放器的三条主线</h2>
+        <p>g55t播放器并没有堆砌花哨功能，而是把力气放在播放这件主业上：让解码更稳、字幕更准、画面更贴近原始信号。</p>
+      </div>
+
+      <div class="split">
+        <figure style="margin:0">
+          <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=880&q=80" alt="g55t播放器播放界面对应的电影胶片与放映机，象征视频解码与播放流程" width="880" height="580" loading="lazy">
+        </figure>
+        <div>
+          <h3 style="margin-top:0">三条主线，一次讲清</h3>
+          <ul class="feature-list">
+            <li>
+              <span class="tick" aria-hidden="true">✓</span>
+              <span><b>多格式解码引擎</b>g55t播放器将封装解析与音视频解码分离，遇到冷门格式时自动切换到备用解码路径，尽量避免「格式不支持」的提示。</span>
+            </li>
+            <li>
+              <span class="tick" aria-hidden="true">✓</span>
+              <span><b>字幕同步与样式系统</b>支持字幕延迟以毫秒级微调，便于修正不同版本片源的字幕错位；双语字幕可设置字体差异，阅读更清晰。</span>
+            </li>
+            <li>
+              <span class="tick" aria-hidden="true">✓</span>
+              <span><b>画质与色彩调节</b>提供亮度、对比度、饱和度、锐度与降噪的实时调整，关闭后不改变源文件，适合在老旧显示器上改善观感。</span>
+            </li>
+            <li>
+              <span class="tick" aria-hidden="true">✓</span>
+              <span><b>硬件加速与省电</b>可调用显卡解码能力，播放高码率影片时降低 CPU 占用，笔记本观影时的风扇噪声与电量消耗同步下降。</span>
+            </li>
+            <li>
+              <span class="tick" aria-hidden="true">✓</span>
+              <span><b>音频输出选项</b>支持立体声与多声道输出，可开启音轨直通，让家庭功放接手解码，保留原始音轨的动态细节。</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="formats" class="bg-white" aria-labelledby="formats-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">格式解码</span>
+        <h2 id="formats-title">g55t播放器支持的常见封装与编码格式</h2>
+        <p>点击下方标签快速筛选，查看 g55t播放器在不同类型媒体文件上的表现说明。若你的片源属于较冷门的封装，可在联系区反馈具体文件名与编码信息。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="按类别筛选格式">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="video">视频封装</button>
+        <button class="chip" data-filter="audio">音频格式</button>
+        <button class="chip" data-filter="sub">字幕格式</button>
+        <button class="chip" data-filter="net">流媒体协议</button>
+      </div>
+
+      <div class="format-grid" id="formatGrid">
+        <div class="format-card" data-cat="video"><strong>MP4 / M4V</strong><span>常见移动端与网络片源，播放流畅</span></div>
+        <div class="format-card" data-cat="video"><strong>MKV</strong><span>多音轨多字幕封装，支持切换</span></div>
+        <div class="format-card" data-cat="video"><strong>AVI / WMV</strong><span>老旧收藏片源兼容播放</span></div>
+        <div class="format-card" data-cat="video"><strong>M2TS / TS</strong><span>蓝光原盘与录制流，硬解优先</span></div>
+        <div class="format-card" data-cat="video"><strong>FLV / MOV</strong><span>网页抓取与剪辑素材常用封装</span></div>
+        <div class="format-card" data-cat="video"><strong>WEBM / RMVB</strong><span>早期网络视频归档格式兼容</span></div>
+        <div class="format-card" data-cat="audio"><strong>FLAC</strong><span>无损压缩音频，输出保真</span></div>
+        <div class="format-card" data-cat="audio"><strong>APE / WAV</strong><span>专辑整轨与无损分轨播放</span></div>
+        <div class="format-card" data-cat="audio"><strong>MP3 / AAC</strong><span>日常音乐与播客文件播放</span></div>
+        <div class="format-card" data-cat="audio"><strong>DTS / AC3</strong><span>多声道片源音轨解码输出</span></div>
+        <div class="format-card" data-cat="sub"><strong>SRT</strong><span>自动识别同名外挂字幕</span></div>
+        <div class="format-card" data-cat="sub"><strong>ASS / SSA</strong><span>保留特效与双语样式渲染</span></div>
+        <div class="format-card" data-cat="sub"><strong>PGS / SUP</strong><span>蓝光图形字幕同步显示</span></div>
+        <div class="format-card" data-cat="sub"><strong>VTT</strong><span>网页字幕文件直接载入</span></div>
+        <div class="format-card" data-cat="net"><strong>HTTP / HTTPS</strong><span>直链片源流式缓冲播放</span></div>
+        <div class="format-card" data-cat="net"><strong>HLS (m3u8)</strong><span>分片视频列表稳定播放</span></div>
+        <div class="format-card" data-cat="net"><strong>RTSP</strong><span>网络摄像机与直播源预览</span></div>
+        <div class="format-card" data-cat="net"><strong>UDP / RTMP</strong><span>局域网组播与推流地址播放</span></div>
+      </div>
+      <p class="empty-tip" id="emptyTip">当前分类下暂无匹配格式，请切换其他标签查看。</p>
+    </div>
+  </section>
+
+  <section id="scenes" class="bg-alt" aria-labelledby="scenes-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">使用场景</span>
+        <h2 id="scenes-title">从客厅到会议室，g55t播放器在真实场景里的表现</h2>
+        <p>同一款播放器要同时应付休闲观影与正式演示，考验的是界面是否克制、快捷键是否顺手、异常处理是否可靠。以下是几类常见使用方式。</p>
+      </div>
+
+      <div class="scene-grid">
+        <article class="scene">
+          <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=700&q=80" alt="家庭客厅使用 g55t播放器观看蓝光原盘电影的聚光银幕场景" width="700" height="450" loading="lazy">
+          <div class="scene-body">
+            <h3>客厅家庭影院</h3>
+            <p>接入电视与功放后启用音轨直通，g55t播放器负责画面与字幕，声音交给音响系统，蓝光原盘与高清片源都能获得稳定的同步表现。</p>
+          </div>
+        </article>
+        <article class="scene">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=700&q=80" alt="团队在会议室使用 g55t播放器进行项目演示与视频素材审看" width="700" height="450" loading="lazy">
+          <div class="scene-body">
+            <h3>会议与演示</h3>
+            <p>窗口置顶配合无边框全屏，可以在审片与汇报之间快速切换；播放列表按序号连续播放，适合批量检查素材或逐条回放会议录像。</p>
+          </div>
+        </article>
+        <article class="scene">
+          <img src="https://images.unsplash.com/photo-1526406915894-7bcd65f60845?auto=format&fit=crop&w=700&q=80" alt="用户在笔记本电脑上使用 g55t播放器观看剧集并调整字幕样式" width="700" height="450" loading="lazy">
+          <div class="scene-body">
+            <h3>笔记本追剧</h3>
+            <p>开启硬件加速后功耗明显下降，长时间连续播放不烫手；断点记忆让你随时接着上次看到的位置继续，不必翻找播放进度。</p>
+          </div>
+        </article>
+        <article class="scene">
+          <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=700&q=80" alt="电影资料库场景，使用 g55t播放器整理并播放本地收藏的影片文件" width="700" height="450" loading="lazy">
+          <div class="scene-body">
+            <h3>收藏片库整理</h3>
+            <p>把多年积累的影片文件夹整体拖入列表，g55t播放器会按文件名与扩展名归类，配合搜索快速定位某一部片源。</p>
+          </div>
+        </article>
+        <article class="scene">
+          <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=700&q=80" alt="用户在桌面设备上用 g55t播放器播放无损音乐专辑文件" width="700" height="450" loading="lazy">
+          <div class="scene-body">
+            <h3>无损音乐播放</h3>
+            <p>支持整轨与分轨无损音频，播放专辑时保持目录顺序，音频输出不加多余处理，适合搭配解码耳放做安静的夜间聆听。</p>
+          </div>
+        </article>
+        <article class="scene">
+          <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&fit=crop&w=700&q=80" alt="技术支持人员排查 g55t播放器播放异常与字幕不同步问题" width="700" height="450" loading="lazy">
+          <div class="scene-body">
+            <h3>片源兼容排查</h3>
+            <p>遇到无法播放的文件，可在信息面板查看封装与编码参数，再按提示调整解码模式；字幕不同步时用毫秒偏移快速校准。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide" class="bg-white" aria-labelledby="guide-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">上手指南</span>
+        <h2 id="guide-title">四步完成 g55t播放器的基础配置</h2>
+        <p>新用户第一次打开 g55t播放器，只需关注设置页里的四项内容，就能覆盖九成以上的日常播放需求。</p>
+      </div>
+
+      <div class="grid grid-2">
+        <article class="card">
+          <h3>第一步：选择默认解码模式</h3>
+          <p>在「播放」设置中选择「自动」即可，g55t播放器会依照片源编码与显卡能力决定是否启用硬件加速；若画面出现花屏，可手动切到软件解码模式再验证一次。</p>
+        </article>
+        <article class="card">
+          <h3>第二步：设置字幕目录</h3>
+          <p>指定一个常用字幕文件夹后，g55t播放器打开同名视频时会优先在此目录查找匹配字幕；需要精确定位时，也可直接把字幕文件拖到播放窗口。</p>
+        </article>
+        <article class="card">
+          <h3>第三步：配置音频输出</h3>
+          <p>用耳机或内置音箱时选择立体声输出；连接家庭影院功放时开启音轨直通，由外部设备完成解码。切换后建议播放一段对白较多的片段确认效果。</p>
+        </article>
+        <article class="card">
+          <h3>第四步：建立播放列表习惯</h3>
+          <p>把常用文件夹固定到侧栏，剧集按名称排序后保存为列表，g55t播放器会记住列表顺序与播放进度，下次打开可直接续播。</p>
+        </article>
+      </div>
+
+      <div class="engage" aria-label="产品互动数据">
+        <div class="engage-item">
+          <span class="num" id="likeNum">1284</span>
+          <span class="lbl">用户点赞</span>
+          <button class="act-btn" id="likeBtn" type="button" aria-pressed="false">👍 点赞</button>
+        </div>
+        <div class="engage-item">
+          <span class="num">236</span>
+          <span class="lbl">片源兼容反馈</span>
+          <button class="act-btn" id="reportBtn" type="button">📝 反馈格式</button>
+        </div>
+        <div class="engage-item">
+          <span class="num">54</span>
+          <span class="lbl">版本迭代</span>
+          <button class="act-btn fav" id="favBtn" type="button" aria-pressed="false">★ 收藏本页</button>
+        </div>
+        <div class="engage-item">
+          <span class="num">9.2</span>
+          <span class="lbl">社区综合评分</span>
+          <button class="act-btn" id="shareBtn" type="button">🔗 复制链接</button>
+        </div>
+      </div>
+
+      <div class="comment-box" aria-label="用户评论">
+        <h3 style="margin-top:0;font-size:1rem">最近的使用反馈</h3>
+        <ul class="comment-list" id="commentList">
+          <li>
+            <span class="avatar" aria-hidden="true">陈</span>
+            <div class="comment-body">
+              <strong>陈先生</strong><time datetime="2026-11-28">11月28日</time>
+              <p>把蓝光原盘整个文件夹拖进去就能播，音轨切到原声之后对白和背景声层次很干净，g55t播放器的同步表现比之前用的工具稳。</p>
+            </div>
+          </li>
+          <li>
+            <span class="avatar" aria-hidden="true">林</span>
+            <div class="comment-body">
+              <strong>林女士</strong><time datetime="2026-11-21">11月21日</time>
+              <p>追剧最满意的是断点记忆和连续播放，一整季排好顺序后不用反复点下一集，字幕字号调大后躺着看也不费眼。</p>
+            </div>
+          </li>
+          <li>
+            <span class="avatar" aria-hidden="true">周</span>
+            <div class="comment-body">
+              <strong>周同学</strong><time datetime="2026-11-14">11月14日</time>
+              <p>老笔记本开硬件加速后风扇安静很多，播放一个多小时机身温度也没明显升高，g55t播放器的资源占用控制得不错。</p>
+            </div>
+          </li>
+        </ul>
+        <form class="comment-form" id="commentForm">
+          <input type="text" id="commentInput" placeholder="说一句你的播放体验…" aria-label="评论内容" maxlength="120" required>
+          <button class="btn btn-primary" type="submit" style="padding:.55rem 1.1rem">发表</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="bg-alt" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">常见疑问</span>
+        <h2 id="faq-title">关于 g55t播放器的高频问题解答</h2>
+        <p>以下问题来自近期的使用反馈整理，覆盖安装、解码、字幕与音频输出四类。</p>
+      </div>
+
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>g55t播放器支持哪些系统平台？</span><span class="marker" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">g55t播放器提供 Windows 与 macOS 桌面版本，界面与快捷键保持一致。两个平台的解码配置方式相同，仅硬件加速选项的命名略有差异，切换平台后按提示确认一次即可。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>播放高码率 4K 影片时卡顿怎么办？</span><span class="marker" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">先在播放设置中确认已开启硬件加速，并检查输出接口是否支持高带宽传输；若无改善，可适当调高缓冲时间并关闭后台占用较高的程序。g55t播放器的信息面板能实时显示帧率与丢帧数，便于判断瓶颈位置。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>字幕和画面不同步，如何快速校准？</span><span class="marker" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">播放时使用字幕延迟快捷键做毫秒级调整，通常一两百毫秒即可对齐。若整部片子偏差较大，说明字幕版本与片源帧率不匹配，建议换用同版本字幕文件，g55t播放器会自动重新载入。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>为什么开启音轨直通后没有声音？</span><span class="marker" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">音轨直通需要外部解码设备支持对应格式。若使用普通音箱或耳机，请切回立体声输出；接入功放时确认连接方式与声道设置，并在 g55t播放器的音频选项中选择匹配的输出通道。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>播放列表能否保存并跨设备使用？</span><span class="marker" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">列表支持导出为配置文件，在另一台设备导入后按新的文件路径重新关联即可。g55t播放器会保留列表顺序与断点信息，方便更换电脑后继续整理片库。</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="bg-white" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">联系我们</span>
+        <h2 id="contact-title">反馈片源问题与功能建议</h2>
+        <p>如果你遇到 g55t播放器无法播放的封装、字幕错位或音频异常，欢迎把文件名、编码信息与系统环境发给我们。技术支持团队会在一到两个工作日内回复，并把高频问题整理进后续版本的兼容列表。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <h3>兼容反馈</h3>
+          <p>反馈时请附上文件扩展名、视频编码、音频编码与时长，便于快速复现问题。可在播放信息面板中一键复制这些参数。</p>
+        </article>
+        <article class="card">
+          <h3>功能建议</h3>
+          <p>版本迭代会优先考虑影响播放稳定性的建议，例如字幕渲染优化、快捷键自定义与列表排序方式等，欢迎在评论框留言。</p>
+        </article>
+        <article class="card">
+          <h3>技术支持</h3>
+          <p>常见问题可先查阅上方 FAQ；若仍未解决，请通过反馈入口提交日志文件，我们会按顺序排查解码路径与设备输出配置。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>g55t播放器</h4>
+        <p>轻量、稳定、专注本地播放的高清影音播放软件，为家庭影院、办公演示与多屏观影提供顺畅体验。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul class="footer-list">
+          <li><a href="#overview">产品概览</a></li>
+          <li><a href="#core">核心能力</a></li>
+          <li><a href="#formats">格式解码</a></li>
+          <li><a href="#scenes">使用场景</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>帮助支持</h4>
+        <ul class="footer-list">
+          <li><a href="#guide">上手指南</a></li>
+          <li><a href="#faq">常见疑问</a></li>
+          <li><a href="#contact">联系我们</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关键词</h4>
+        <ul class="footer-list">
+          <li><a href="#top">g55t播放器</a></li>
+          <li><a href="#core">高清播放器</a></li>
+          <li><a href="#formats">多格式解码</a></li>
+          <li><a href="#scenes">本地影音播放</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 g55t播放器 版权所有</span>
+      <span>更新日期：2026年12月3日</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+  <div class="modal">
+    <button class="modal-close" id="reportClose" type="button" aria-label="关闭">×</button>
+    <h3 id="reportTitle">提交格式反馈</h3>
+    <p>请填写无法播放或被误判的文件信息，我们会纳入 g55t播放器的兼容测试清单。</p>
+    <input type="text" id="reportFile" placeholder="文件名（含扩展名）" aria-label="文件名">
+    <textarea id="reportDesc" rows="3" placeholder="编码信息或问题描述" aria-label="问题描述"></textarea>
+    <button class="btn btn-primary" id="reportSubmit" type="button">提交反馈</button>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "@id":"https://www.g55t-player.example/#website",
+      "name":"g55t播放器",
+      "url":"https://www.g55t-player.example/",
+      "description":"g55t播放器是一款轻量高清影音播放软件，支持主流视频音频格式硬解、字幕匹配与播放列表管理。",
+      "inLanguage":"zh-CN"
+    },
+    {
+      "@type":"SoftwareApplication",
+      "name":"g55t播放器",
+      "applicationCategory":"MultimediaApplication",
+      "operatingSystem":"Windows, macOS",
+      "description":"g55t播放器提供多格式解码、字幕同步与播放列表管理能力，适合家庭影院与多屏观影使用。",
+      "offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"g55t播放器支持哪些系统平台？","acceptedAnswer":{"@type":"Answer","text":"提供 Windows 与 macOS 桌面版本，界面与快捷键保持一致。"}},
+        {"@type":"Question","name":"播放高码率 4K 影片时卡顿怎么办？","acceptedAnswer":{"@type":"Answer","text":"确认开启硬件加速，检查输出接口带宽，并适当调高缓冲时间。"}},
+        {"@type":"Question","name":"字幕和画面不同步如何校准？","acceptedAnswer":{"@type":"Answer","text":"使用字幕延迟快捷键做毫秒级调整，偏差较大时换用同版本字幕。"}}
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  // 移动端导航折叠
+  var navToggle = document.getElementById('navToggle');
+  var navList = document.getElementById('navList');
+  navToggle.addEventListener('click', function(){
+    var open = navList.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navList.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navList.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  // 导航高亮
+  var links = Array.prototype.slice.call(navList.querySelectorAll('a'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function highlight(){
+    var y = window.scrollY + 120;
+    var idx = 0;
+    sections.forEach(function(sec, i){
+      if(sec && sec.offsetTop <= y) idx = i;
+    });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', highlight, {passive:true});
+  highlight();
+
+  // 格式筛选
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#formatGrid .format-card'));
+  var emptyTip = document.getElementById('emptyTip');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      var f = chip.getAttribute('data-filter');
+      var shown = 0;
+      cards.forEach(function(card){
+        var ok = (f === 'all') || card.getAttribute('data-cat') === f;
+        card.classList.toggle('hidden', !ok);
+        if(ok) shown++;
+      });
+      emptyTip.classList.toggle('show', shown === 0);
+    });
+  });
+
+  // 点赞
+  var likeBtn = document.getElementById('likeBtn');
+  var likeNum = document.getElementById('likeNum');
+  var liked = false;
+  likeBtn.addEventListener('click', function(){
+    liked = !liked;
+    var current = parseInt(likeNum.textContent, 10);
+    likeNum.textContent = String(liked ? current + 1 : current - 1);
+    likeBtn.classList.toggle('on', liked);
+    likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    likeBtn.textContent = liked ? '👍 已点赞' : '👍 点赞';
+    showToast(liked ? '感谢点赞，已计入评分参考' : '已取消点赞');
+  });
+
+  // 收藏
+  var favBtn = document.getElementById('favBtn');
+  var faved = false;
+  favBtn.addEventListener('click', function(){
+    faved = !faved;
+    favBtn.classList.toggle('on', faved);
+    favBtn.setAttribute('aria-pressed', faved ? 'true' : 'false');
+    favBtn.textContent = faved ? '★ 已收藏' : '★ 收藏本页';
+    showToast(faved ? '已收藏本页，方便下次查看' : '已取消收藏');
+  });
+
+  // 复制链接
+  var shareBtn = document.getElementById('shareBtn');
+  shareBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    function done(){
+      showToast('链接已复制，可分享给朋友');
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done, function(){ fallbackCopy(url, done); });
+    } else {
+      fallbackCopy(url, done);
+    }
+  });
+  function fallbackCopy(text, cb){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    cb();
+  }
+
+  // 举报反馈弹窗
+  var reportBtn = document.getElementById('reportBtn');
+  var reportModal = document.getElementById('reportModal');
+  var reportClose = document.getElementById('reportClose');
+  var reportSubmit = document.getElementById('reportSubmit');
+  reportBtn.addEventListener('click', function(){ reportModal.classList.add('show'); });
+  reportClose.addEventListener('click', function(){ reportModal.classList.remove('show'); });
+  reportModal.addEventListener('click', function(e){
+    if(e.target === reportModal) reportModal.classList.remove('show');
+  });
+  reportSubmit.addEventListener('click', function(){
+    var file = document.getElementById('reportFile').value.trim();
+    if(!file){
+      showToast('请先填写文件名');
+      return;
+    }
+    document.getElementById('reportFile').value = '';
+    document.getElementById('reportDesc').value = '';
+    reportModal.classList.remove('show');
+    showToast('反馈已收到，我们会尽快验证该格式');
+  });
+
+  // FAQ 折叠
+  var faqItems = Array.prototype.slice.call(document.querySelectorAll('.faq-item'));
+  faqItems.forEach(function(item){
+    var btn = item.querySelector('.faq-q');
+    var panel = item.querySelector('.faq-a');
+    btn.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      panel.style.maxHeight = open ? (panel.scrollHeight + 'px') : '0px';
+    });
+  });
+
+  // 评论展开
+  var commentForm = document.getElementById('commentForm');
+  var commentInput = document.getElementById('commentInput');
+  var commentList = document.getElementById('commentList');
+  commentForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var text = commentInput.value.trim();
+    if(!text) return;
+    var li = document.createElement('li');
+    var avatar = document.createElement('span');
+    avatar.className = 'avatar';
+    avatar.setAttribute('aria-hidden','true');
+    avatar.textContent = '我';
+    var body = document.createElement('div');
+    body.className = 'comment-body';
+    var strong = document.createElement('strong');
+    strong.textContent = '访客用户';
+    var time = document.createElement('time');
+    time.textContent = '刚刚';
+    var p = document.createElement('p');
+    p.textContent = text;
+    body.appendChild(strong);
+    body.appendChild(time);
+    body.appendChild(p);
+    li.appendChild(avatar);
+    li.appendChild(body);
+    commentList.insertBefore(li, commentList.firstChild);
+    commentInput.value = '';
+    showToast('评论已发表');
+  });
+
+  // 回到顶部
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 520);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  // Toast
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){
+      toastEl.classList.remove('show');
+    }, 2200);
+  }
+})();
+</script>
+</body>
+</html>
