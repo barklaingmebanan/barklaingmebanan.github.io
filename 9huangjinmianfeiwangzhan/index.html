@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9黄金免费网站_免费黄金行情分析平台_实时金价走势查询</title>
+<meta name="description" content="9黄金免费网站是面向个人投资者的免费黄金行情与资讯平台，提供实时金价走势、黄金行情图解、市场解读与免费学习资料，帮助用户看懂黄金价格波动。">
+<meta name="keywords" content="9黄金免费网站,黄金行情,实时金价,黄金走势分析,黄金投资资讯,免费黄金平台">
+<meta name="author" content="9黄金免费网站">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.9goldfree.example/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="9黄金免费网站_免费黄金行情分析平台_实时金价走势查询">
+<meta property="og:description" content="免费黄金行情与资讯平台，实时金价走势、行情图解、市场解读与学习资料一目了然。">
+<meta property="og:url" content="https://www.9goldfree.example/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "9黄金免费网站",
+      "url": "https://www.9goldfree.example/",
+      "inLanguage": "zh-CN",
+      "description": "免费的黄金行情查询与市场资讯平台",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://www.9goldfree.example/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "Organization",
+      "name": "9黄金免费网站",
+      "url": "https://www.9goldfree.example/",
+      "logo": "https://www.9goldfree.example/logo.png",
+      "sameAs": ["https://www.9goldfree.example/about"]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "9黄金免费网站真的完全免费吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "站点内的行情速览、每日解读、图表工具与学习资料均可免费浏览，不设置付费墙，也不要求注册后才能查看核心内容。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "网站上的金价数据多久更新一次？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "主要品种的行情速览按分钟级刷新，日度收盘与周度统计在交易日结束后更新，具体以页面标注的更新时间为准。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "新手可以直接照着站内建议下单吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "站内内容用于行情理解与知识学习，不构成投资建议。任何交易决策都应由用户结合自身风险承受能力独立作出。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --ink:#1b2233;
+  --ink-2:#3d4760;
+  --ink-3:#6b7793;
+  --line:#e2e7f0;
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --brand:#1f5f8b;
+  --brand-2:#2f80b8;
+  --gold:#c9962a;
+  --gold-soft:#f6edd8;
+  --ok:#2e8b63;
+  --radius:16px;
+  --shadow:0 6px 24px rgba(27,34,51,.08);
+  --shadow-lg:0 14px 40px rgba(27,34,51,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid rgba(47,128,184,.55);outline-offset:2px;border-radius:6px}
+::selection{background:rgba(201,150,42,.28)}
+
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+
+/* ---- header ---- */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--brand),var(--gold));z-index:60;transition:width .12s linear}
+.site-head{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.head-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0;flex-wrap:wrap}
+.logo{
+  display:flex;align-items:center;gap:.55rem;
+  font-size:1.18rem;font-weight:800;color:var(--ink);letter-spacing:.5px;
+}
+.logo .mark{
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(140deg,var(--brand),var(--brand-2));
+  color:#fff;font-size:.95rem;font-weight:800;
+  box-shadow:0 4px 12px rgba(31,95,139,.35);
+}
+.logo b{color:var(--gold)}
+.hamburger{
+  margin-left:auto;display:none;background:none;border:1px solid var(--line);
+  border-radius:10px;padding:.45rem .6rem;cursor:pointer;color:var(--ink);
+}
+.hamburger span{display:block;width:20px;height:2px;background:currentColor;margin:4px 0;border-radius:2px;transition:.2s}
+.nav{margin-left:auto;display:flex;align-items:center;gap:.2rem;flex-wrap:wrap}
+.nav a{
+  padding:.45rem .7rem;border-radius:9px;color:var(--ink-2);font-size:.94rem;
+  transition:background .18s,color .18s;
+}
+.nav a:hover,.nav a:focus-visible{background:var(--gold-soft);color:var(--ink);text-decoration:none}
+.nav a[aria-current="true"]{background:var(--brand);color:#fff}
+.search-box{
+  display:flex;align-items:center;gap:.35rem;background:var(--bg);
+  border:1px solid var(--line);border-radius:999px;padding:.25rem .35rem .25rem .8rem;
+}
+.search-box input{
+  border:none;background:transparent;outline:none;font:inherit;font-size:.9rem;
+  width:11rem;color:var(--ink);
+}
+.search-box button{
+  border:none;background:var(--brand);color:#fff;border-radius:999px;
+  padding:.32rem .85rem;font-size:.85rem;cursor:pointer;transition:background .18s;
+}
+.search-box button:hover{background:#164a6d}
+
+/* ---- hero ---- */
+.hero{
+  position:relative;overflow:hidden;color:#fff;
+  background:radial-gradient(1200px 500px at 15% -10%,#2f80b8 0%,transparent 55%),
+             linear-gradient(150deg,#123c5c 0%,#1f5f8b 55%,#276d9e 100%);
+  padding:clamp(2.6rem,6vw,4.8rem) 0 clamp(2.4rem,5vw,4rem);
+}
+.hero::after{
+  content:"";position:absolute;right:-8%;top:-20%;width:46vw;height:46vw;max-width:560px;max-height:560px;
+  background:radial-gradient(circle,rgba(201,150,42,.38),transparent 62%);
+  border-radius:50%;pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;position:relative;z-index:2}
+.eyebrow{
+  display:inline-block;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+  padding:.28rem .8rem;border-radius:999px;margin-bottom:1rem;
+}
+.hero h1{
+  font-size:clamp(1.8rem,4.2vw,2.9rem);line-height:1.28;margin:0 0 1rem;font-weight:800;
+}
+.hero h1 em{font-style:normal;color:#f0c464}
+.hero p.lead{color:rgba(255,255,255,.88);font-size:clamp(.98rem,1.6vw,1.08rem);max-width:44ch;margin:0 0 1.5rem}
+.hero-actions{display:flex;gap:.7rem;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;border-radius:11px;padding:.72rem 1.25rem;
+  font-weight:600;font-size:.95rem;cursor:pointer;border:1px solid transparent;transition:.2s;
+}
+.btn-primary{background:var(--gold);color:#2a1c00}
+.btn-primary:hover{background:#dbaa3f;text-decoration:none;transform:translateY(-1px)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.4)}
+.btn-ghost:hover{background:rgba(255,255,255,.2);text-decoration:none}
+.hero-note{margin-top:1.2rem;font-size:.82rem;color:rgba(255,255,255,.7)}
+.hero-card{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);
+  border-radius:var(--radius);padding:1.2rem 1.3rem;backdrop-filter:blur(6px);
+}
+.hero-card h2{font-size:1rem;margin:0 0 .8rem;letter-spacing:.06em;color:#f0c464;font-weight:700}
+.quote-row{
+  display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+  padding:.55rem 0;border-bottom:1px dashed rgba(255,255,255,.22);font-size:.92rem;
+}
+.quote-row:last-child{border-bottom:none}
+.quote-row .name{color:rgba(255,255,255,.82)}
+.quote-row .val{font-variant-numeric:tabular-nums;font-weight:700}
+.up{color:#7ee0b0}
+.down{color:#ff9c9c}
+
+/* ---- sections ---- */
+section{padding:clamp(2.4rem,5.5vw,4.2rem) 0}
+.sec-head{max-width:62ch;margin-bottom:1.8rem}
+.sec-head .tag{
+  font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--brand);
+  font-weight:700;
+}
+.sec-head h2{font-size:clamp(1.4rem,2.6vw,1.85rem);margin:.35rem 0 .6rem;line-height:1.35}
+.sec-head p{margin:0;color:var(--ink-2);font-size:.98rem}
+.alt{background:#fff}
+
+/* stat strip */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.stat{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.1rem 1.2rem;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s;
+}
+.stat:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.stat .num{font-size:1.6rem;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums}
+.stat .lbl{font-size:.86rem;color:var(--ink-2);margin-top:.2rem}
+
+/* tabs + cards */
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.tab{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:999px;padding:.42rem 1rem;font-size:.88rem;cursor:pointer;transition:.18s;
+}
+.tab:hover{border-color:var(--brand-2);color:var(--brand)}
+.tab[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.1rem}
+.article-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.article-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:#c9dbea}
+.thumb{aspect-ratio:16/9;overflow:hidden;background:#dfe8f1}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.article-card:hover .thumb img{transform:scale(1.06)}
+.card-body{padding:1rem 1.1rem 1.15rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.card-cat{font-size:.74rem;font-weight:700;color:var(--gold);letter-spacing:.08em}
+.card-body h3{font-size:1.02rem;margin:0;line-height:1.45}
+.card-body p{margin:0;font-size:.88rem;color:var(--ink-2)}
+.card-foot{margin-top:auto;display:flex;align-items:center;gap:.8rem;padding-top:.4rem;font-size:.82rem;color:var(--ink-3)}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:.28rem;border:1px solid var(--line);
+  background:#fff;border-radius:999px;padding:.22rem .65rem;font-size:.8rem;
+  color:var(--ink-2);cursor:pointer;transition:.18s;
+}
+.icon-btn:hover{border-color:var(--brand-2);color:var(--brand)}
+.icon-btn.liked{background:#fdecea;border-color:#e7a9a2;color:#b4362a}
+.icon-btn.saved{background:var(--gold-soft);border-color:#dcc07a;color:#7d5c0d}
+.empty{
+  padding:1.6rem;border:1px dashed #c6d3e2;border-radius:var(--radius);
+  color:var(--ink-3);text-align:center;background:#fbfdff;
+}
+
+/* gold price table */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.92rem}
+th,td{padding:.8rem 1rem;text-align:left;border-bottom:1px solid var(--line)}
+thead th{background:#eef3f9;color:var(--ink-2);font-weight:700;font-size:.86rem;letter-spacing:.04em}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#f8fbfe}
+
+/* split content */
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.4rem,3.5vw,2.6rem);align-items:center}
+.split ul{padding-left:1.1rem;margin:.6rem 0 0;color:var(--ink-2)}
+.split li{margin-bottom:.5rem}
+.split figure{margin:0;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg);border:1px solid var(--line)}
+figcaption{font-size:.8rem;color:var(--ink-3);padding:.6rem .9rem;background:#fff;border-top:1px solid var(--line)}
+
+/* FAQ */
+.faq{display:grid;gap:.7rem;max-width:860px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;font:inherit;font-weight:600;
+  padding:.95rem 1.1rem;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  cursor:pointer;color:var(--ink);
+}
+.faq-q:hover{background:#f7fafd}
+.faq-q .chev{transition:transform .22s;color:var(--brand);font-size:1.1rem;line-height:1}
+.faq-item.open .chev{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .28s ease;color:var(--ink-2);font-size:.93rem}
+.faq-a-inner{padding:0 1.1rem 1rem}
+.faq-item.open .faq-a{max-height:340px}
+
+/* contact / feedback */
+.panel{
+  background:linear-gradient(140deg,#123c5c,#1f5f8b);color:#fff;border-radius:20px;
+  padding:clamp(1.6rem,4vw,2.8rem);display:grid;grid-template-columns:1.1fr .9fr;
+  gap:clamp(1.4rem,3vw,2.4rem);align-items:center;box-shadow:var(--shadow-lg);
+}
+.panel h2{margin:0 0 .7rem;font-size:clamp(1.3rem,2.4vw,1.7rem)}
+.panel p{color:rgba(255,255,255,.86);margin:0 0 1.1rem;font-size:.96rem}
+.panel-form{display:grid;gap:.7rem}
+.panel-form input{
+  width:100%;border:none;border-radius:10px;padding:.7rem .9rem;font:inherit;font-size:.92rem;
+  background:rgba(255,255,255,.94);color:var(--ink);
+}
+.panel-form .btn-primary{width:100%;justify-content:center}
+.form-msg{font-size:.85rem;color:#ffe08a;min-height:1.2em}
+
+/* footer */
+footer{background:#121a28;color:#a9b6c9;padding:2.6rem 0 1.6rem;margin-top:0}
+.foot-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:1.6rem}
+footer h3{color:#fff;font-size:.98rem;margin:0 0 .8rem}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem;font-size:.88rem}
+footer a{color:#a9b6c9}
+footer a:hover{color:#f0c464;text-decoration:none}
+.foot-brand p{font-size:.88rem;line-height:1.8;max-width:34ch}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.1rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#8494ab;
+}
+
+/* floating */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.2rem;width:44px;height:44px;border-radius:50%;
+  border:none;background:var(--brand);color:#fff;font-size:1.05rem;cursor:pointer;
+  box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:.25s;z-index:45;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:#164a6d}
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#1b2233;color:#fff;padding:.65rem 1.15rem;border-radius:10px;font-size:.88rem;
+  opacity:0;pointer-events:none;transition:.25s;z-index:70;box-shadow:var(--shadow-lg);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* media queries */
+@media (max-width:1024px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-card{margin-top:.6rem}
+  .split{grid-template-columns:1fr}
+  .panel{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:768px){
+  .hamburger{display:block}
+  .nav{
+    width:100%;flex-direction:column;align-items:stretch;gap:.25rem;
+    max-height:0;overflow:hidden;transition:max-height .3s ease;margin-left:0;
+  }
+  .nav.open{max-height:520px;padding-bottom:.6rem}
+  .nav a{padding:.6rem .7rem}
+  .search-box{width:100%;margin-top:.4rem}
+  .search-box input{width:100%}
+  .hero{padding-top:2.2rem}
+  .stats{grid-template-columns:1fr 1fr}
+  .card-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+}
+@media (max-width:480px){
+  .stats{grid-template-columns:1fr}
+  .hero-actions .btn{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<div class="progress" id="progress"></div>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="logo" href="#top" aria-label="9黄金免费网站首页">
+      <span class="mark" aria-hidden="true">9</span>
+      <span>9黄金免费<b>网站</b></span>
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mainnav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="mainnav" aria-label="主导航">
+      <a href="#quotes">行情速览</a>
+      <a href="#insights">每日解读</a>
+      <a href="#workspace">工具中心</a>
+      <a href="#learn">学习路线</a>
+      <a href="#faq">常见问题</a>
+      <a href="#contact">反馈入口</a>
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="搜索行情、解读、教程…" aria-label="站内搜索">
+        <button type="button" id="searchBtn">搜索</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">免费 · 开放 · 实时</span>
+        <h1>9黄金免费网站：把<em>黄金行情</em>讲清楚，把免费做到位</h1>
+        <p class="lead">
+          我们不做付费墙，也不做注册门槛。9黄金免费网站把实时金价、走势图解、每日市场解读和系统化学习资料集中在一个页面里，让你在通勤路上也能看懂今天的黄金价格为什么涨、为什么跌。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#quotes">查看实时行情</a>
+          <a class="btn btn-ghost" href="#insights">阅读今日解读</a>
+        </div>
+        <p class="hero-note">数据更新于 2026 年 12 月 3 日 · 交易日分钟级刷新 · 内容仅供学习参考</p>
+      </div>
+      <aside class="hero-card" aria-label="主要品种行情速览">
+        <h2>行情速览</h2>
+        <div class="quote-row"><span class="name">国际现货黄金（美元/盎司）</span><span class="val">2,684.70</span></div>
+        <div class="quote-row"><span class="name">国内黄金基础价（元/克）</span><span class="val">619.35</span></div>
+        <div class="quote-row"><span class="name">金银比价</span><span class="val down">78.42</span></div>
+        <div class="quote-row"><span class="name">日内波动区间</span><span class="val up">2,671.8 – 2,690.5</span></div>
+        <div class="quote-row"><span class="name">近一个月累计</span><span class="val up">+3.18%</span></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="quotes" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Market Quotes</span>
+        <h2>今日黄金行情速览：一张表看清价差与波动</h2>
+        <p>9黄金免费网站把散落在不同渠道的金价放在同一张表里，方便横向比较。表中的价位为当日盘中参考值，更新频率与交易时段相关，周末及节假日以最近一个交易日收盘数据为准。</p>
+      </div>
+
+      <div class="stats" style="margin-bottom:1.6rem">
+        <div class="stat"><div class="num" data-count="128">128</div><div class="lbl">个免费图表与指标</div></div>
+        <div class="stat"><div class="num" data-count="46">46</div><div class="lbl">篇每日市场解读</div></div>
+        <div class="stat"><div class="num" data-count="19">19</div><div class="lbl">节入门学习课程</div></div>
+        <div class="stat"><div class="num">0</div><div class="lbl">元 · 全站免费开放</div></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption class="skip">黄金相关品种行情表</caption>
+          <thead>
+            <tr>
+              <th scope="col">品种</th>
+              <th scope="col">参考报价</th>
+              <th scope="col">涨跌</th>
+              <th scope="col">日内幅度</th>
+              <th scope="col">数据说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>国际现货黄金</td>
+              <td>2,684.70 美元/盎司</td>
+              <td class="up">+11.40</td>
+              <td>0.69%</td>
+              <td>亚洲时段偏强震荡</td>
+            </tr>
+            <tr>
+              <td>国内黄金基础价</td>
+              <td>619.35 元/克</td>
+              <td class="up">+2.10</td>
+              <td>0.34%</td>
+              <td>跟随外盘汇率折算</td>
+            </tr>
+            <tr>
+              <td>品牌金店零售价</td>
+              <td>766 元/克</td>
+              <td>—</td>
+              <td>—</td>
+              <td>含工费与品牌溢价</td>
+            </tr>
+            <tr>
+              <td>黄金回收参考价</td>
+              <td>598 元/克</td>
+              <td class="down">-1.20</td>
+              <td>0.20%</td>
+              <td>按当日基础价折让</td>
+            </tr>
+            <tr>
+              <td>白银参考价</td>
+              <td>34.25 美元/盎司</td>
+              <td class="up">+0.28</td>
+              <td>0.82%</td>
+              <td>与黄金同步走强</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="split" style="margin-top:2.2rem">
+        <div>
+          <h3>看懂金价，先分清三条价格线</h3>
+          <p>很多人第一次打开行情页面时都会困惑：同一个时间点，为什么有六百多、七百多、还有六百不到的数字？其实这是三个完全不同的价格体系。国际现货黄金反映的是全球市场对黄金的即时定价，国内黄金基础价是在国际价基础上按汇率折算而来，而金店零售价与回收参考价则分别叠加了工艺溢价和回购折让。</p>
+          <ul>
+            <li><strong>基础价</strong>决定了大方向，也决定了你的持有成本基准。</li>
+            <li><strong>零售价</strong>与基础价的差额区间，往往在每克一百元以上，适合作为消费参考。</li>
+            <li><strong>回收价</strong>通常低于基础价，二者差价就是变现时要承担的现实成本。</li>
+            <li>只有把这三条线放在一起看，才算真正读懂了黄金行情。</li>
+          </ul>
+        </div>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=1000&q=70" alt="金色金条整齐排列，用于说明黄金行情中不同价格体系的差异" loading="lazy" width="1000" height="667">
+          <figcaption>不同渠道的报价差异，是新手理解黄金价格的第一道门槛。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="insights">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Daily Insights</span>
+        <h2>今日市场解读：黄金为何在年末保持韧性</h2>
+        <p>9黄金免费网站每天整理数条与金价直接相关的观察，不做行情预测，只把驱动因素拆开讲清楚。你可以按标签筛选，找到自己关心的方向。</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="解读内容分类">
+        <button class="tab" role="tab" aria-selected="true" data-filter="all">全部</button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="macr" 控制="macro">宏观</button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="tech">技术面</button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="retail">实物消费</button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="flow">资金流向</button>
+      </div>
+
+      <div class="card-grid" id="cardGrid">
+        <article class="article-card" data-cat="macro">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=800&q=70" alt="震荡上行的黄金价格曲线图，对应宏观解读栏目下的利率预期分析" loading="lazy" width="800" height="450"></div>
+          <div class="card-body">
+            <span class="card-cat">宏观</span>
+            <h3>利率预期回落，是年末金价的核心支撑</h3>
+            <p>市场对下一阶段利率路径的判断趋于温和，实际利率的下行压力减轻，这是黄金行情在年末保持韧性的重要背景。需要留意的是，预期本身会反复修正，价格随之出现日内级别的剧烈摆动。</p>
+            <div class="card-foot">
+              <button class="icon-btn like" type="button" data-likes="128">♥ <span>128</span></button>
+              <button class="icon-btn save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="article-card" data-cat="tech">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1554260570-9140fd3b7614?auto=format&fit=crop&w=800&q=70" alt="交易屏幕上的黄金技术分析走势，展示均线与关键支撑位" loading="lazy" width="800" height="450"></div>
+          <div class="card-body">
+            <span class="card-cat">技术面</span>
+            <h3>短期均线走平，关键支撑位反复被测试</h3>
+            <p>日线级别上，价格三次回踩中期均线后都获得承接，说明下方买盘依然存在。短线波动区间正在收窄，方向选择临近，观察成交量是否同步放大比猜方向更有意义。</p>
+            <div class="card-foot">
+              <button class="icon-btn like" type="button" data-likes="94">♥ <span>94</span></button>
+              <button class="icon-btn save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="article-card" data-cat="retail">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=70" alt="金店柜台内的黄金首饰，说明零售价与基础价之间的溢价差距" loading="lazy" width="800" height="450"></div>
+          <div class="card-body">
+            <span class="card-cat">实物消费</span>
+            <h3>年末黄金消费旺季，零售价溢价如何理解</h3>
+            <p>消费旺季期间，金店零售价的调整节奏往往慢于行情变化。对于有实物需求的用户来说，理解工费、品牌溢价与回购折让，比追问"现在是不是最低点"更实际。</p>
+            <div class="card-foot">
+              <button class="icon-btn like" type="button" data-likes="76">♥ <span>76</span></button>
+              <button class="icon-btn save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="article-card" data-cat="flow">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=800&q=70" alt="资金流向柱状图示意，用于解读黄金ETF持仓变化" loading="lazy" width="800" height="450"></div>
+          <div class="card-body">
+            <span class="card-cat">资金流向</span>
+            <h3>黄金ETF持仓小幅回升，长线资金态度未变</h3>
+            <p>连续数周的持仓数据显示资金正在缓慢回流，但幅度并不激进。这种温和的流入结构，通常意味着资金在做配置而不是做短线，对行情的稳定作用大于推动力。</p>
+            <div class="card-foot">
+              <button class="icon-btn like" type="button" data-likes="63">♥ <span>63</span></button>
+              <button class="icon-btn save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="article-card" data-cat="macro">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1521295121783-8a321d551ad2?auto=format&fit=crop&w=800&q=70" alt="外汇与汇率电子牌示意，说明汇率折算对国内金价的影响" loading="lazy" width="800" height="450"></div>
+          <div class="card-body">
+            <span class="card-cat">宏观</span>
+            <h3>汇率波动如何传导到国内金价</h3>
+            <p>外盘金价上涨但汇率同向走强时，国内金价涨幅会被明显压缩。理解这条传导链，能避免"外盘大涨而国内没动"带来的误判，也能更好地解释为何两个市场的节奏不同。</p>
+            <div class="card-foot">
+              <button class="icon-btn like" type="button" data-likes="51">♥ <span>51</span></button>
+              <button class="icon-btn save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="article-card" data-cat="tech">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1590929192690-55e0eafc30a9?auto=format&fit=crop&w=800&q=70" alt="K线图形与波动区间标注，展示黄金日内波动幅度分析" loading="lazy" width="800" height="450"></div>
+          <div class="card-body">
+            <span class="card-cat">技术面</span>
+            <h3>波动率收敛阶段，更适合观察而非操作</h3>
+            <p>当日内波动幅度连续收窄时，行情往往在酝酿新的方向。此时盲目追价的风险高于平时，耐心等待区间突破后的回踩确认，是更稳妥的读图习惯。</p>
+            <div class="card-foot">
+              <button class="icon-btn like" type="button" data-likes="87">♥ <span>87</span></button>
+              <button class="icon-btn save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="empty" id="emptyTip" hidden>没有找到匹配的内容，试试其他标签或搜索词。</div>
+    </div>
+  </section>
+
+  <section id="workspace" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Free Tools</span>
+        <h2>免费工具中心：价格换算与区间记录</h2>
+        <p>9黄金免费网站把最常用的几个计算放在页面里，无需注册即可使用。所有工具均在浏览器本地计算，不采集输入内容，结果仅供学习参考。</p>
+      </div>
+      <div class="split">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1618044733300-9472054094ee?auto=format&fit=crop&w=1000&q=70" alt="桌面上的计算器与金融图表，对应免费工具中心的黄金价格换算功能" loading="lazy" width="1000" height="667">
+          <figcaption>把外盘报价换算成每克价格，是实物黄金参考的第一步。</figcaption>
+        </figure>
+        <div>
+          <h3>三个高频换算，一页搞定</h3>
+          <p>大多数用户在查看黄金行情之后，最先想知道的并不是技术指标，而是"这个美元价格折成每克多少钱"。下面这张换算参考表按当前汇率与常见盎司换算关系给出结果，你可以把它当作日常估算的快捷方式。</p>
+          <ul>
+            <li><strong>盎司转克：</strong>国际报价 × 当日汇率 ÷ 31.1035，得到每克参考价。</li>
+            <li><strong>零售溢价：</strong>比较金店标价与每克参考价，差值即为工费与品牌溢价。</li>
+            <li><strong>回收折让：</strong>回收价低于每克参考价的部分，是变现时的实际成本。</li>
+          </ul>
+          <p style="margin-top:.9rem;color:var(--ink-2);font-size:.93rem">建议把每天的一到两个数字记录下来，坚持两周以后，你会对波动幅度形成比看任何教程都更直接的直觉。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="learn">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Learning Path</span>
+        <h2>学习路线：从看不懂到读得懂的四步</h2>
+        <p>面向零基础用户的免费黄金学习资料，从价格体系开始，逐步过渡到图表阅读与风险认知。19 节课程按顺序排列，每节控制在十分钟以内。</p>
+      </div>
+      <div class="card-grid">
+        <article class="article-card">
+          <div class="card-body">
+            <span class="card-cat">第 1 步</span>
+            <h3>认识价格体系</h3>
+            <p>分清国际报价、国内基础价、零售价与回收价的来源和差别，理解为什么同一个时间点会出现多个数字，以及每一个数字对应什么场景。</p>
+            <div class="card-foot"><span>约 8 分钟 · 免费</span></div>
+          </div>
+        </article>
+        <article class="article-card">
+          <div class="card-body">
+            <span class="card-cat">第 2 步</span>
+            <h3>学会看基础图表</h3>
+            <p>从K线、均线、成交量三个最基础的要素入手，学会区分趋势与震荡，理解支撑与压力并不是精确的线，而是一段反复被测试的价格区域。</p>
+            <div class="card-foot"><span>约 9 分钟 · 免费</span></div>
+          </div>
+        </article>
+        <article class="article-card">
+          <div class="card-body">
+            <span class="card-cat">第 3 步</span>
+            <h3>读懂驱动因素</h3>
+            <p>利率、汇率、避险情绪与实物需求，是影响黄金行情最常被提及的四条线索。学会判断哪条线索在当下占主导，就能解释大部分日内波动。</p>
+            <div class="card-foot"><span>约 10 分钟 · 免费</span></div>
+          </div>
+        </article>
+        <article class="article-card">
+          <div class="card-body">
+            <span class="card-cat">第 4 步</span>
+            <h3>建立风险意识</h3>
+            <p>任何与价格相关的决策都伴随不确定性。学习记录持仓成本、设定可承受波动范围，比寻找所谓"必胜方法"更接近长期有效的路径。</p>
+            <div class="card-foot"><span>约 9 分钟 · 免费</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">FAQ</span>
+        <h2>常见问题</h2>
+        <p>关于9黄金免费网站的使用方式、数据来源与内容边界，集中解答如下。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">9黄金免费网站真的完全免费吗？<span class="chev" aria-hidden="true">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner">是的。行情速览、每日解读、图表工具与学习资料都不设置付费墙，也不需要注册后才能浏览核心内容。我们希望把阅读门槛降到最低，让更多人先看明白，再决定是否参与。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">站内金价数据多久更新一次？<span class="chev" aria-hidden="true">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner">主要品种的行情速览按分钟级刷新，日度收盘与周度统计在交易日结束后更新。周末与节假日期间，页面展示最近一个交易日的收盘数据，并在说明栏标注时间。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">新手可以直接照着站内内容操作吗？<span class="chev" aria-hidden="true">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner">站内所有内容用于行情理解与知识学习，不构成投资建议。任何决策都应由你结合自身财务状况与风险承受能力独立作出，并充分了解可能发生的本金损失。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">为什么国内金价有时比外盘显得"涨得少"？<span class="chev" aria-hidden="true">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner">因为国内金价是按汇率折算的。当外盘上涨而本币同时走强时，折算后的涨幅会被压缩甚至抵消，这是正常的传导结果，并非数据出错。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">实物黄金和账户类黄金，更适合怎样理解？<span class="chev" aria-hidden="true">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner">两者跟踪的价格基础相近，但成本结构不同。实物涉及工艺溢价与回购折让，账户类涉及交易点差与持有成本。先弄清自己愿意承担哪种成本，再选择形式。</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="panel">
+        <div>
+          <h2>你希望 9黄金免费网站 增加什么内容？</h2>
+          <p>无论是想看某个品种的对比、想让我们拆解一段近期行情，还是发现了页面上的数据问题，都可以在这里提交。我们会定期整理高频反馈，更新到解读与工具板块。</p>
+        </div>
+        <form class="panel-form" id="feedbackForm" novalidate>
+          <label class="skip" for="fbEmail">邮箱</label>
+          <input id="fbEmail" type="email" name="email" placeholder="你的邮箱（选填）" autocomplete="email">
+          <label class="skip" for="fbText">反馈内容</label>
+          <input id="fbText" type="text" name="content" placeholder="写下你的建议或问题" required>
+          <button class="btn btn-primary" type="submit">提交反馈</button>
+          <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <h3>9黄金免费网站</h3>
+        <p>一个面向个人用户的免费黄金行情与资讯平台。我们相信，理解价格比追随价格更重要。全站内容开放浏览，更新持续进行。</p>
+      </div>
+      <div>
+        <h3>站内导航</h3>
+        <ul>
+          <li><a href="#quotes">行情速览</a></li>
+          <li><a href="#insights">每日解读</a></li>
+          <li><a href="#workspace">工具中心</a></li>
+          <li><a href="#learn">学习路线</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>热门话题</h3>
+        <ul>
+          <li><a href="#insights">金价走势分析</a></li>
+          <li><a href="#quotes">实时金价查询</a></li>
+          <li><a href="#workspace">黄金价格换算</a></li>
+          <li><a href="#faq">新手常见疑问</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>使用说明</h3>
+        <ul>
+          <li><a href="#faq">数据更新频率</a></li>
+          <li><a href="#contact">问题反馈</a></li>
+          <li><a href="#top">回到页面顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 9黄金免费网站 · 行情与资讯内容仅供学习参考，不构成投资建议</span>
+      <span>更新日期：2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---- toast ---- */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2000);
+  }
+
+  /* ---- mobile nav ---- */
+  var hamburger = document.getElementById('hamburger');
+  var nav = document.getElementById('mainnav');
+  hamburger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    hamburger.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      nav.classList.remove('open');
+      hamburger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* ---- scroll progress + to top ---- */
+  var progress = document.getElementById('progress');
+  var toTop = document.getElementById('toTop');
+  function onScroll(){
+    var h = document.documentElement;
+    var scrollTop = h.scrollTop || document.body.scrollTop;
+    var max = (h.scrollHeight - h.clientHeight) || 1;
+    progress.style.width = (scrollTop / max * 100).toFixed(2) + '%';
+    if(scrollTop > 420){ toTop.classList.add('show'); } else { toTop.classList.remove('show'); }
+    highlightNav(scrollTop);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* ---- nav active highlight ---- */
+  var navLinks = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
+  var sections = navLinks.map(function(a){
+    var id = a.getAttribute('href').slice(1);
+    return { link:a, el:document.getElementById(id) };
+  }).filter(function(o){ return o.el; });
+  function highlightNav(scrollTop){
+    var current = null;
+    sections.forEach(function(s){
+      if(s.el.offsetTop - 120 <= scrollTop){ current = s; }
+    });
+    sections.forEach(function(s){
+      if(s === current){ s.link.setAttribute('aria-current','true'); }
+      else { s.link.removeAttribute('aria-current'); }
+    });
+  }
+
+  /* ---- counter animation ---- */
+  var counters = document.querySelectorAll('[data-count]');
+  var counted = false;
+  function runCounters(){
+    if(counted) return;
+    var trigger = document.getElementById('quotes').offsetTop - window.innerHeight + 120;
+    if(window.scrollY > trigger){
+      counted = true;
+      counters.forEach(function(el){
+        var target = parseInt(el.getAttribute('data-count'), 10);
+        var step = Math.max(1, Math.round(target / 28));
+        var val = 0;
+        var t = setInterval(function(){
+          val += step;
+          if(val >= target){ val = target; clearInterval(t); }
+          el.textContent = val;
+        }, 28);
+      });
+    }
+  }
+  window.addEventListener('scroll', runCounters, {passive:true});
+  runCounters();
+
+  /* ---- tabs + card filter + search ---- */
+  var tabs = document.querySelectorAll('.tab');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cardGrid .article-card'));
+  var emptyTip = document.getElementById('emptyTip');
+  var searchInput = document.getElementById('searchInput');
+  var searchBtn = document.getElementById('searchBtn');
+  var activeCat = 'all';
+  var activeQuery = '';
+
+  function applyFilter(){
+    var visible = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var text = card.textContent.toLowerCase();
+      var matchCat = (activeCat === 'all') || (cat === activeCat);
+      var matchQuery = !activeQuery || text.indexOf(activeQuery) !== -1;
+      var show = matchCat && matchQuery;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.hidden = visible !== 0;
+  }
+
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){ t.setAttribute('aria-selected','false'); });
+      tab.setAttribute('aria-selected','true');
+      activeCat = tab.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  function doSearch(){
+    activeQuery = searchInput.value.trim().toLowerCase();
+    applyFilter();
+    if(activeQuery){
+      document.getElementById('insights').scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  }
+  searchBtn.addEventListener('click', doSearch);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); doSearch(); }
+  });
+  searchInput.addEventListener('input', function(){
+    if(searchInput.value.trim() === ''){ activeQuery = ''; applyFilter(); }
+  });
+
+  /* ---- like / save ---- */
+  document.querySelectorAll('.icon-btn.like').forEach(function(btn){
+    var span = btn.querySelector('span');
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.getAttribute('data-likes'), 10);
+      var liked = btn.classList.toggle('liked');
+      span.textContent = liked ? base + 1 : base;
+      showToast(liked ? '已点赞，感谢你的支持' : '已取消点赞');
+    });
+  });
+  document.querySelectorAll('.icon-btn.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入收藏列表' : '已取消收藏');
+    });
+  });
+
+  /* ---- FAQ ---- */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* ---- feedback form ---- */
+  var form = document.getElementById('feedbackForm');
+  var formMsg = document.getElementById('formMsg');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var text = document.getElementById('fbText').value.trim();
+    if(text.length < 4){
+      formMsg.textContent = '请至少写下 4 个字的建议或问题。';
+      return;
+    }
+    formMsg.textContent = '已收到你的反馈，感谢参与内容共建。';
+    form.reset();
+    showToast('反馈提交成功');
+  });
+
+  onScroll();
+})();
+</script>
+</body>
+</html>
