@@ -1,0 +1,993 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>传媒_文化传媒公司_全案整合传播</title>
+<meta name="description" content="传媒机构官网，提供品牌传播、内容制作、媒体投放与全案整合传播服务，十余年行业沉淀，助力品牌声量增长。">
+<meta name="keywords" content="传媒,文化传媒公司,整合传播,内容制作,媒体投放,品牌传播">
+<meta name="author" content="星岸传媒">
+<meta property="og:title" content="传媒_文化传媒公司_全案整合传播">
+<meta property="og:description" content="传媒机构官网，提供品牌传播、内容制作、媒体投放与全案整合传播服务。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.xingan-media.com/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "星岸传媒",
+  "alternateName": "星岸文化传媒",
+  "url": "https://www.xingan-media.com/",
+  "logo": "https://www.xingan-media.com/logo.png",
+  "description": "星岸传媒是一家专注品牌传播与文化内容的文化传媒公司，提供全案整合传播、内容制作、媒体投放与活动执行服务。",
+  "foundingDate": "2013",
+  "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "CN",
+    "addressLocality": "上海",
+    "streetAddress": "静安区传媒大道 88 号星岸创意中心 12 层"
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+86-21-6888-2026",
+    "contactType": "business",
+    "availableLanguage": ["zh-CN"]
+  },
+  "sameAs": [
+    "https://weibo.com/xinganmedia",
+    "https://www.researchgate.net/"
+  ]
+}
+</script>
+<style>
+:root{
+  --brand:#1f4e79;
+  --brand-2:#2f7fb8;
+  --accent:#e08a3c;
+  --accent-2:#f3b475;
+  --ink:#1c2733;
+  --ink-2:#465767;
+  --line:#dde5ec;
+  --bg:#f5f8fb;
+  --bg-2:#eaf1f7;
+  --white:#ffffff;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(31,78,121,.10);
+  --shadow-lg:0 18px 48px rgba(31,78,121,.16);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;}
+a:hover,a:focus{color:var(--accent);}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px;}
+h1,h2,h3,h4{line-height:1.3;margin:0 0 .6em;color:var(--ink);}
+h2{font-size:clamp(1.5rem,2.6vw,2.1rem);}
+h3{font-size:clamp(1.1rem,1.8vw,1.35rem);}
+p{margin:0 0 1em;color:var(--ink-2);}
+.wrap{width:min(1180px,92vw);margin-inline:auto;}
+
+/* ===== 顶部工具条 ===== */
+.utility{
+  background:var(--brand);color:#cfe0ef;font-size:.85rem;
+}
+.utility .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;justify-content:space-between;align-items:center;padding:.55rem 0;}
+.utility a{color:#e7f0f8;}
+.utility a:hover{color:var(--accent-2);}
+
+/* ===== 导航 ===== */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;gap:1rem;padding:.7rem 0;}
+.logo{
+  font-size:1.25rem;font-weight:800;letter-spacing:.12em;
+  color:var(--brand);display:flex;align-items:center;gap:.55rem;white-space:nowrap;
+}
+.logo .dot{
+  width:14px;height:14px;border-radius:50%;
+  background:linear-gradient(135deg,var(--brand-2),var(--accent));
+  box-shadow:0 0 0 4px rgba(47,127,184,.15);
+}
+.nav-toggle{
+  margin-left:auto;display:none;
+  width:44px;height:44px;border:1px solid var(--line);background:var(--white);
+  border-radius:10px;cursor:pointer;position:relative;
+}
+.nav-toggle span,.nav-toggle span::before,.nav-toggle span::after{
+  position:absolute;left:50%;transform:translateX(-50%);
+  width:20px;height:2px;background:var(--brand);border-radius:2px;content:"";
+}
+.nav-toggle span{top:50%;margin-top:-1px;}
+.nav-toggle span::before{top:-7px;left:0;transform:none;}
+.nav-toggle span::after{top:7px;left:0;transform:none;}
+.nav-links{display:flex;gap:.2rem;list-style:none;margin:0;padding:0;align-items:center;}
+.nav-links a{
+  display:block;padding:.5rem .85rem;border-radius:8px;font-size:.95rem;font-weight:600;color:var(--ink-2);
+}
+.nav-links a:hover,.nav-links a:focus{background:var(--bg-2);color:var(--brand);}
+.nav-links a.active{color:var(--brand);background:var(--bg-2);}
+.nav-cta{
+  margin-left:auto;background:var(--accent);color:#fff !important;padding:.6rem 1.1rem;border-radius:999px;font-weight:700;font-size:.92rem;
+  box-shadow:0 6px 18px rgba(224,138,60,.35);transition:transform .2s ease,box-shadow .2s ease;
+}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(224,138,60,.45);}
+
+/* ===== Hero ===== */
+.hero{
+  position:relative;overflow:hidden;color:#f2f7fc;
+  background:
+    linear-gradient(115deg,rgba(16,39,64,.94),rgba(31,78,121,.86) 55%,rgba(47,127,184,.78)),
+    url("https://images.unsplash.com/photo-1664575602276-acd073f104c1?auto=format&fit=crop&w=1600&q=60") center/cover no-repeat;
+  padding:clamp(3rem,8vw,6.5rem) 0 clamp(3rem,7vw,5.5rem);
+}
+.hero::after{
+  content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;
+  background:radial-gradient(circle,rgba(224,138,60,.42),transparent 68%);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:center;position:relative;z-index:2;}
+.hero .tag{
+  display:inline-block;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);
+  padding:.35rem .9rem;border-radius:999px;margin-bottom:1.1rem;
+}
+.hero h1{color:#fff;font-size:clamp(1.9rem,4.4vw,3.1rem);letter-spacing:.02em;margin-bottom:1rem;}
+.hero h1 em{font-style:normal;color:var(--accent-2);}
+.hero p{color:#d7e6f3;font-size:clamp(1rem,1.3vw,1.1rem);max-width:34em;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem;}
+.btn{
+  display:inline-block;padding:.8rem 1.5rem;border-radius:999px;font-weight:700;font-size:.95rem;
+  border:2px solid transparent;cursor:pointer;transition:all .2s ease;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 10px 26px rgba(224,138,60,.4);}
+.btn-primary:hover{color:#fff;transform:translateY(-2px);}
+.btn-ghost{border-color:rgba(255,255,255,.55);color:#fff;background:transparent;}
+.btn-ghost:hover{background:rgba(255,255,255,.14);color:#fff;}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;
+}
+.stat{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+  border-radius:var(--radius);padding:1.1rem 1.2rem;backdrop-filter:blur(6px);
+}
+.stat b{display:block;font-size:1.7rem;color:var(--accent-2);line-height:1.2;}
+.stat span{font-size:.85rem;color:#cfe0ef;}
+
+/* ===== 通用 section ===== */
+section{padding:clamp(2.6rem,6vw,4.4rem) 0;}
+.sec-head{max-width:52em;margin-bottom:2rem;}
+.sec-head .eyebrow{
+  color:var(--accent);font-weight:700;font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;
+  display:block;margin-bottom:.5rem;
+}
+.sec-head p{font-size:1.02rem;}
+.alt-bg{background:var(--white);}
+
+/* ===== 服务卡片 ===== */
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.3rem;}
+.card{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+  display:flex;flex-direction:column;
+}
+.alt-bg .card{background:var(--bg);}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:rgba(47,127,184,.4);}
+.card .icon{
+  width:48px;height:48px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,rgba(47,127,184,.16),rgba(224,138,60,.18));
+  color:var(--brand);font-weight:800;font-size:1.1rem;margin-bottom:1rem;
+}
+.card h3{margin-bottom:.4rem;}
+.card p{font-size:.94rem;margin-bottom:0;}
+.card .tags{margin-top:auto;padding-top:1rem;display:flex;flex-wrap:wrap;gap:.4rem;}
+.chip{
+  font-size:.75rem;padding:.22rem .65rem;border-radius:999px;
+  background:var(--bg-2);color:var(--brand);border:1px solid rgba(47,127,184,.18);
+}
+.alt-bg .chip{background:#fff;}
+
+/* ===== 流程时间线 ===== */
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.1rem;counter-reset:step;}
+.step{
+  position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem 1.3rem 1.2rem;
+  counter-increment:step;
+}
+.step::before{
+  content:"0" counter(step);position:absolute;top:.9rem;right:1rem;
+  font-size:1.6rem;font-weight:800;color:rgba(47,127,184,.18);
+}
+.step h3{font-size:1.05rem;}
+.step p{font-size:.9rem;margin:0;}
+
+/* ===== 案例 + 筛选 ===== */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem;}
+.filter-btn{
+  padding:.45rem 1rem;border-radius:999px;border:1px solid var(--line);background:#fff;
+  color:var(--ink-2);font-size:.88rem;font-weight:600;cursor:pointer;transition:all .2s ease;
+}
+.filter-btn:hover{border-color:var(--brand-2);color:var(--brand);}
+.filter-btn.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+.case-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.3rem;}
+.case{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .25s ease,box-shadow .25s ease;
+}
+.case:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);}
+.case img{aspect-ratio:16/10;object-fit:cover;width:100%;}
+.case-body{padding:1.2rem 1.3rem 1.3rem;display:flex;flex-direction:column;gap:.5rem;flex:1;}
+.case-body .cat{font-size:.75rem;color:var(--accent);font-weight:700;letter-spacing:.08em;}
+.case-body h3{font-size:1.08rem;margin:0;}
+.case-body p{font-size:.9rem;margin:0;}
+.case-meta{
+  margin-top:auto;padding-top:.9rem;border-top:1px dashed var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-size:.82rem;color:var(--ink-2);
+}
+.like-btn{
+  display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);background:#fff;
+  border-radius:999px;padding:.3rem .75rem;cursor:pointer;font-size:.82rem;color:var(--ink-2);
+  transition:all .2s ease;
+}
+.like-btn:hover{border-color:var(--accent);color:var(--accent);}
+.like-btn.liked{background:rgba(224,138,60,.12);border-color:var(--accent);color:var(--accent);font-weight:700;}
+.empty-tip{display:none;padding:2rem;text-align:center;color:var(--ink-2);background:#fff;border:1px dashed var(--line);border-radius:var(--radius);}
+
+/* ===== 数据看板 ===== */
+.stats-band{
+  background:linear-gradient(120deg,var(--brand),#2b6ca3);
+  color:#e9f2fa;border-radius:var(--radius);
+  padding:clamp(1.6rem,4vw,2.6rem);
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1.4rem;text-align:center;
+}
+.stats-band b{display:block;font-size:clamp(1.6rem,3.4vw,2.4rem);color:var(--accent-2);}
+.stats-band span{font-size:.9rem;color:#cfe0ef;}
+
+/* ===== 资讯列表 + 搜索 ===== */
+.news-tools{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:1.4rem;}
+.search-box{position:relative;flex:1 1 260px;max-width:380px;}
+.search-box input{
+  width:100%;padding:.7rem 1rem .7rem 2.4rem;border-radius:999px;border:1px solid var(--line);
+  background:#fff;font-size:.92rem;color:var(--ink);
+}
+.search-box input:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 4px rgba(47,127,184,.14);}
+.search-box::before{
+  content:"⌕";position:absolute;left:.9rem;top:50%;transform:translateY(-50%);color:var(--brand-2);font-size:1.1rem;
+}
+.news-list{display:grid;gap:1rem;}
+.news-item{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem 1.3rem;transition:border-color .2s ease,box-shadow .2s ease;
+}
+.news-item:hover{border-color:rgba(47,127,184,.45);box-shadow:var(--shadow);}
+.news-item h3{font-size:1.05rem;margin-bottom:.35rem;}
+.news-item .meta{font-size:.8rem;color:var(--brand-2);letter-spacing:.04em;margin-bottom:.4rem;}
+.news-item p{font-size:.92rem;margin:0;}
+.news-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem;}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.32rem .8rem;
+  font-size:.8rem;color:var(--ink-2);cursor:pointer;transition:all .2s ease;
+}
+.mini-btn:hover{border-color:var(--brand-2);color:var(--brand);}
+.mini-btn.done{background:var(--bg-2);border-color:var(--brand-2);color:var(--brand);font-weight:700;}
+
+/* ===== FAQ ===== */
+.faq{display:grid;gap:.7rem;max-width:60em;}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.2rem;cursor:pointer;
+  font-size:1rem;font-weight:700;color:var(--ink);display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q::after{content:"＋";color:var(--brand-2);font-weight:700;transition:transform .25s ease;}
+.faq-item.open .faq-q::after{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.2rem;}
+.faq-item.open .faq-a{max-height:320px;padding-bottom:1.1rem;}
+.faq-a p{margin:0;font-size:.93rem;}
+
+/* ===== CTA 联系 ===== */
+.cta{
+  background:linear-gradient(120deg,#1b4468,#2f7fb8 70%,#3f95cd);
+  color:#eef6fc;border-radius:var(--radius);
+  padding:clamp(2rem,5vw,3.2rem);
+  display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;
+}
+.cta h2{color:#fff;}
+.cta p{color:#cfe0ef;}
+.cta-list{list-style:none;padding:0;margin:0;display:grid;gap:.6rem;font-size:.94rem;}
+.cta-list li{display:flex;gap:.6rem;align-items:flex-start;color:#e2eefa;}
+.cta-list li::before{content:"◆";color:var(--accent-2);font-size:.75rem;line-height:1.9;}
+
+/* ===== 页脚 ===== */
+.site-footer{background:#12233a;color:#a9c1d6;padding:3rem 0 1.5rem;margin-top:1rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:2rem;}
+.site-footer h4{color:#fff;font-size:1rem;margin-bottom:.8rem;}
+.site-footer a{color:#a9c1d6;}
+.site-footer a:hover{color:var(--accent-2);}
+.footer-links{list-style:none;padding:0;margin:0;display:grid;gap:.5rem;font-size:.9rem;}
+.footer-logo{font-size:1.15rem;font-weight:800;color:#fff;letter-spacing:.12em;margin-bottom:.7rem;}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:2.2rem;padding-top:1.1rem;
+  display:flex;flex-wrap:wrap;gap:.6rem 1rem;justify-content:space-between;font-size:.83rem;
+}
+
+/* ===== Toast & 回到顶部 ===== */
+.toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.9rem;
+  box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:all .3s ease;z-index:120;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+  border:0;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:all .3s ease;z-index:100;
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+.to-top:hover{background:var(--accent);}
+
+/* ===== 响应式 ===== */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem;}
+  .cta{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:1.6rem;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block;}
+  .nav-links{
+    position:absolute;left:0;right:0;top:100%;
+    flex-direction:column;align-items:stretch;gap:.2rem;
+    background:#fff;border-bottom:1px solid var(--line);
+    padding:.6rem 4vw 1rem;box-shadow:var(--shadow);
+    display:none;
+  }
+  .nav-links.open{display:flex;}
+  .nav-links a{padding:.75rem .9rem;}
+  .nav-cta{margin-left:0;text-align:center;margin-top:.5rem;}
+  .site-header{position:relative;}
+  .hero{padding-top:2.4rem;}
+  .hero-stats{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:520px){
+  body{font-size:15px;}
+  .footer-grid{grid-template-columns:1fr;}
+  .stat b{font-size:1.35rem;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important;}
+  html{scroll-behavior:auto;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="utility">
+  <div class="wrap">
+    <span>传媒 · 全案整合传播 · 内容制作 · 媒体投放</span>
+    <span><a href="#contact">合作咨询：021-6888-2026</a> · 2026 年 12 月</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top"><span class="dot" aria-hidden="true"></span>传媒</a>
+    <button class="nav-toggle" id="navToggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="navLinks">
+      <span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services" class="active">业务能力</a></li>
+      <li><a href="#process">服务流程</a></li>
+      <li><a href="#cases">传播案例</a></li>
+      <li><a href="#insight">行业资讯</a></li>
+      <li><a href="#faq">常见问题</a></li>
+      <li><a href="#contact" class="nav-cta">获取传播方案</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== Hero ===== -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="tag">CULTURE · MEDIA · COMMUNICATION</span>
+        <h1 id="heroTitle">以内容为骨、以媒体为脉的<em>传媒</em>全案整合传播伙伴</h1>
+        <p>星岸传媒深耕品牌传播与文化内容十余年，从洞察、创意、拍摄制作到媒体投放与效果复盘，为城市品牌、消费品牌与文化产业客户提供一站式传媒解决方案，让每一次发声都被看见、被记住、被讨论。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">预约传播顾问</a>
+          <a class="btn btn-ghost" href="#cases">查看传播案例</a>
+        </div>
+      </div>
+      <div class="hero-stats" aria-label="传媒机构核心数据">
+        <div class="stat"><b>12+</b><span>年传媒行业沉淀</span></div>
+        <div class="stat"><b>860+</b><span>品牌传播项目交付</span></div>
+        <div class="stat"><b>3200+</b><span>合作媒体与内容渠道</span></div>
+        <div class="stat"><b>36亿+</b><span>累计内容曝光人次</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 业务能力 ===== -->
+  <section id="services" aria-labelledby="svcTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Core Capabilities</span>
+        <h2 id="svcTitle">五大传媒能力，覆盖品牌传播全链路</h2>
+        <p>一家成熟的传媒机构，价值不在于单点执行，而在于把策略、创意、内容与渠道连成一条完整的传播闭环。星岸传媒围绕品牌传播的真实需求，将服务拆解为五个相互咬合的模块，客户既可以整案委托，也可以按需组合。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon" aria-hidden="true">01</div>
+          <h3>品牌策略与传播定位</h3>
+          <p>从受众洞察、竞品声量分析到品牌叙事体系搭建，明确“说什么、对谁说、在哪说”，为后续内容生产与媒体投放提供统一坐标。</p>
+          <div class="tags"><span class="chip">洞察研究</span><span class="chip">叙事体系</span><span class="chip">传播策略</span></div>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">02</div>
+          <h3>品牌影像与内容制作</h3>
+          <p>覆盖品牌片、TVC、短视频、纪录片、直播与平面视觉的完整制作链条，导演、摄影、剪辑与后期团队一体化协作，保证内容质感与交付节奏。</p>
+          <div class="tags"><span class="chip">品牌片</span><span class="chip">短视频</span><span class="chip">纪录片</span></div>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">03</div>
+          <h3>媒体资源整合与投放</h3>
+          <p>联动主流媒体、行业垂类媒体、社交平台与户外场景资源，按传播目标配置媒介组合，兼顾声量峰值与长尾沉淀。</p>
+          <div class="tags"><span class="chip">媒介策略</span><span class="chip">资源采购</span><span class="chip">投放优化</span></div>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">04</div>
+          <h3>内容账号代运营</h3>
+          <p>面向品牌官方阵地提供选题策划、脚本撰写、拍摄剪辑、发布与评论运营，帮助品牌在社交内容平台建立稳定、可识别的内容人格。</p>
+          <div class="tags"><span class="chip">矩阵运营</span><span class="chip">选题排期</span><span class="chip">社群互动</span></div>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">05</div>
+          <h3>线下活动与发布执行</h3>
+          <p>发布会、品牌展陈、文化沙龙与城市快闪活动的策划与落地执行，打通线上传播与线下体验，形成层次分明的传播事件。</p>
+          <div class="tags"><span class="chip">发布会</span><span class="chip">展陈设计</span><span class="chip">现场执行</span></div>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">06</div>
+          <h3>传播效果复盘与数据</h3>
+          <p>建立曝光、互动、搜索、转化与口碑的多维指标体系，在项目周期内持续追踪，用数据反哺下一轮内容与投放决策。</p>
+          <div class="tags"><span class="chip">效果监测</span><span class="chip">口碑追踪</span><span class="chip">复盘报告</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 服务流程 ===== -->
+  <section id="process" class="alt-bg" aria-labelledby="processTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Workflow</span>
+        <h2 id="processTitle">从一次沟通，到一场被记住的传播事件</h2>
+        <p>规范的传媒服务流程，是创意不跑偏、预算不浪费、节点不延误的前提。我们以四个标准化阶段推进每一个整合传播项目，并在关键节点与客户同步评审。</p>
+      </div>
+      <div class="timeline">
+        <div class="step">
+          <h3>需求洞察</h3>
+          <p>与客户共同梳理品牌现状、传播目标与资源边界，输出项目简报与核心命题，避免方向性偏差。</p>
+        </div>
+        <div class="step">
+          <h3>策略创意</h3>
+          <p>基于洞察形成传播策略与创意概念，同步规划内容清单、媒介组合与预算分配方案。</p>
+        </div>
+        <div class="step">
+          <h3>制作执行</h3>
+          <p>进入拍摄制作、内容生产与媒介排期阶段，由项目经理统一调度，按周同步进度与风险提示。</p>
+        </div>
+        <div class="step">
+          <h3>复盘优化</h3>
+          <p>项目结束后输出效果复盘报告，拆解内容表现与渠道贡献，沉淀可复用的方法论与素材资产。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 案例 ===== -->
+  <section id="cases" aria-labelledby="caseTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Selected Cases</span>
+        <h2 id="caseTitle">传播案例：用内容打开品牌的下一个场景</h2>
+        <p>以下案例覆盖城市文化、消费品牌、科技企业与文旅目的地等方向，均可在项目复盘报告中提供更完整的策略路径与媒介投入结构。点击标签可按行业筛选查看。</p>
+      </div>
+
+      <div class="filters" role="tablist" aria-label="案例行业筛选">
+        <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">全部案例</button>
+        <button class="filter-btn" data-filter="city" role="tab" aria-selected="false">城市文化</button>
+        <button class="filter-btn" data-filter="consumer" role="tab" aria-selected="false">消费品牌</button>
+        <button class="filter-btn" data-filter="tech" role="tab" aria-selected="false">科技企业</button>
+        <button class="filter-btn" data-filter="travel" role="tab" aria-selected="false">文旅目的地</button>
+      </div>
+
+      <div class="case-grid" id="caseGrid">
+        <article class="case" data-cat="city">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=60" alt="城市文化主题纪录片拍摄现场，摄制组在城市街区取景制作传媒内容" loading="lazy">
+          <div class="case-body">
+            <span class="cat">城市文化</span>
+            <h3>《一城一街》城市文化内容企划</h3>
+            <p>以 12 集城市街区微纪录片为主体，串联图书、咖啡与老字号等城市生活场景，在社交平台与本地媒体同步分发，形成持续三个月的文化话题场。</p>
+            <div class="case-meta">
+              <span>曝光 4.2 亿次</span>
+              <button class="like-btn" data-likes="128">♥ <span>128</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="case" data-cat="consumer">
+          <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=60" alt="消费品牌新品发布会的品牌传播现场，屏幕展示内容与媒体嘉宾交流" loading="lazy">
+          <div class="case-body">
+            <span class="cat">消费品牌</span>
+            <h3>新消费品牌年度品牌片与媒介组合投放</h3>
+            <p>围绕“日常里的讲究”核心概念完成品牌片与系列短片制作，配合垂类媒体测评与社交内容种草，在关键节点完成品效联动投放。</p>
+            <div class="case-meta">
+              <span>互动率提升 68%</span>
+              <button class="like-btn" data-likes="96">♥ <span>96</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="case" data-cat="tech">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=60" alt="科技企业技术发布会现场的内容传播与媒体采访场景" loading="lazy">
+          <div class="case-body">
+            <span class="cat">科技企业</span>
+            <h3>科技企业技术发布会整合传播</h3>
+            <p>以发布会直播为核心节点，配套技术解读短视频、行业媒体深度稿与专家访谈，把技术语言转译为大众可理解的内容表达。</p>
+            <div class="case-meta">
+              <span>媒体报道 240 篇</span>
+              <button class="like-btn" data-likes="143">♥ <span>143</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="case" data-cat="travel">
+          <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=800&q=60" alt="文旅目的地取景拍摄，山水风光与旅行者构成传媒旅游内容画面" loading="lazy">
+          <div class="case-body">
+            <span class="cat">文旅目的地</span>
+            <h3>山水目的地全季候内容营销</h3>
+            <p>按四季划分内容主题，由旅拍达人、文化学者与本地媒体共同参与，构建目的地形象片加游玩攻略的内容矩阵。</p>
+            <div class="case-meta">
+              <span>搜索指数上涨 2.1 倍</span>
+              <button class="like-btn" data-likes="112">♥ <span>112</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="case" data-cat="city">
+          <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=60" alt="城市公共艺术活动现场，人群参与由传媒团队策划的文化活动" loading="lazy">
+          <div class="case-body">
+            <span class="cat">城市文化</span>
+            <h3>城市公共艺术季整合传播</h3>
+            <p>以公共艺术装置为吸引点，围绕开幕、周末活动与闭幕三波节奏组织媒体报道与短视频传播，带动城市文化空间的关注度回升。</p>
+            <div class="case-meta">
+              <span>线下参与 18 万人次</span>
+              <button class="like-btn" data-likes="87">♥ <span>87</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="case" data-cat="consumer">
+          <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=60" alt="品牌内容制作团队在会议室讨论传媒创意方案" loading="lazy">
+          <div class="case-body">
+            <span class="cat">消费品牌</span>
+            <h3>生活方式品牌社交账号代运营</h3>
+            <p>重构品牌内容人格与选题机制，以人物故事、场景体验与生活提案三类栏目稳定输出，建立可持续的品牌内容资产。</p>
+            <div class="case-meta">
+              <span>粉丝增长 3.6 倍</span>
+              <button class="like-btn" data-likes="74">♥ <span>74</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">当前筛选条件下暂无案例，请切换其他行业标签查看。</p>
+    </div>
+  </section>
+
+  <!-- ===== 数据看板 ===== -->
+  <section aria-labelledby="dataTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">By the Numbers</span>
+        <h2 id="dataTitle">让传播效果可衡量、可对照、可优化</h2>
+        <p>传媒行业讨论“声量”容易，量化“价值”并不容易。我们把每一个项目拆解为可观测指标，避免只停留在曝光数字，而是关注内容是否真正触达并影响了目标人群。</p>
+      </div>
+      <div class="stats-band">
+        <div><b>860+</b><span>累计交付传播项目</span></div>
+        <div><b>96%</b><span>客户年度续约率</span></div>
+        <div><b>48h</b><span>紧急项目响应时效</span></div>
+        <div><b>3200+</b><span>可调用媒体与渠道</span></div>
+        <div><b>14 城</b><span>常驻执行团队覆盖</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 行业资讯 ===== -->
+  <section id="insight" class="alt-bg" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Insights</span>
+        <h2 id="newsTitle">传媒行业观察与内容方法论</h2>
+        <p>行业观察栏目定期发布关于内容趋势、媒介变迁与品牌叙事的分析与点评。可在下方搜索框输入关键词，如“短视频”“媒介”“口碑”，即时筛选感兴趣的内容。</p>
+      </div>
+
+      <div class="news-tools">
+        <div class="search-box">
+          <label for="newsSearch" style="position:absolute;left:-9999px;">搜索传媒行业资讯</label>
+          <input type="search" id="newsSearch" placeholder="搜索资讯：内容、媒介、口碑、短视频…">
+        </div>
+        <span class="chip" id="newsCount" aria-live="polite">共 6 条资讯</span>
+      </div>
+
+      <div class="news-list" id="newsList">
+        <article class="news-item" data-keywords="短视频 内容 制作 品牌">
+          <div class="meta">内容趋势 · 2026-11-28</div>
+          <h3>品牌短视频的三个常见误区：把传播做成流水账</h3>
+          <p>不少品牌在短视频内容上的投入并不低，但成片常沦为产品参数的罗列。真正有效的品牌短视频，往往从一个可被共情的场景切入，把信息藏进故事，而不是把故事让位给信息。传媒机构在前期策略阶段就应明确内容的“记忆锚点”，再交由制作团队执行。</p>
+          <div class="news-actions">
+            <button class="mini-btn copy-link" data-url="https://www.xingan-media.com/insight/short-video">复制链接</button>
+            <button class="mini-btn collect-btn">收藏</button>
+          </div>
+        </article>
+        <article class="news-item" data-keywords="媒介 投放 组合 渠道 效果">
+          <div class="meta">媒介策略 · 2026-11-20</div>
+          <h3>媒介组合不是堆渠道，而是排节奏</h3>
+          <p>媒介投放的核心问题从来不是“买多少渠道”，而是“在什么时间以什么顺序出现在什么渠道”。一个合理的媒介节奏，应当包含引爆期的集中曝光、发酵期的垂类深耕与沉淀期的搜索承接，三者缺一，声量便容易消散。</p>
+          <div class="news-actions">
+            <button class="mini-btn copy-link" data-url="https://www.xingan-media.com/insight/media-mix">复制链接</button>
+            <button class="mini-btn collect-btn">收藏</button>
+          </div>
+        </article>
+        <article class="news-item" data-keywords="口碑 公关 传播 事件 内容">
+          <div class="meta">品牌口碑 · 2026-11-12</div>
+          <h3>口碑传播的可控与不可控，品牌该做哪些准备</h3>
+          <p>线上口碑的走向往往在传播启动前就已埋下伏笔：产品体验、服务细节与员工表达都是潜在内容源。传媒团队在项目初期进行口碑风险梳理，并为关键节点准备应对口径，能够显著降低突发舆情对传播节奏的干扰。</p>
+          <div class="news-actions">
+            <button class="mini-btn copy-link" data-url="https://www.xingan-media.com/insight/reputation">复制链接</button>
+            <button class="mini-btn collect-btn">收藏</button>
+          </div>
+        </article>
+        <article class="news-item" data-keywords="城市 文化 传播 纪录片 内容">
+          <div class="meta">城市文化 · 2026-11-05</div>
+          <h3>城市文化传播如何避免同质化表达</h3>
+          <p>街区、老店、手艺人是城市文化内容的高频素材，但同质化表达会让观众迅速产生审美疲劳。差异化的关键在于视角：从具体人物的具体选择出发，比宏观的城市叙事更容易建立情感连接，也更容易被二次传播。</p>
+          <div class="news-actions">
+            <button class="mini-btn copy-link" data-url="https://www.xingan-media.com/insight/city-culture">复制链接</button>
+            <button class="mini-btn collect-btn">收藏</button>
+          </div>
+        </article>
+        <article class="news-item" data-keywords="发布会 活动 执行 直播 传播">
+          <div class="meta">活动执行 · 2026-10-26</div>
+          <h3>一场发布会的内容价值，远不止于现场三小时</h3>
+          <p>发布会结束并不等于传播结束。把现场素材拆解为技术解读、嘉宾金句与幕后花絮等不同形式的内容，在后续两周内持续释放，能够把一次高成本活动转化为长尾内容资产，这也是整合传播的工作重点之一。</p>
+          <div class="news-actions">
+            <button class="mini-btn copy-link" data-url="https://www.xingan-media.com/insight/launch-event">复制链接</button>
+            <button class="mini-btn collect-btn">收藏</button>
+          </div>
+        </article>
+        <article class="news-item" data-keywords="品牌 叙事 策略 定位 传播">
+          <div class="meta">品牌策略 · 2026-10-18</div>
+          <h3>品牌叙事体系搭建的四个动作</h3>
+          <p>品牌叙事不是一句口号，而是一套可被反复引用的表达系统。它至少包含核心主张、人物角色、场景母题与语言风格四层内容。完成体系搭建后，不同渠道的内容生产才能保持一致的识别度，减少内部沟通成本。</p>
+          <div class="news-actions">
+            <button class="mini-btn copy-link" data-url="https://www.xingan-media.com/insight/brand-narrative">复制链接</button>
+            <button class="mini-btn collect-btn">收藏</button>
+          </div>
+        </article>
+      </div>
+      <p class="empty-tip" id="newsEmpty">没有匹配的资讯，请尝试其他关键词，例如“媒介”“短视频”“口碑”。</p>
+    </div>
+  </section>
+
+  <!-- ===== 团队 ===== -->
+  <section aria-labelledby="teamTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Our Team</span>
+        <h2 id="teamTitle">一支既能想策略、也能扛机器的传媒团队</h2>
+        <p>星岸传媒采取“策略—创意—制作—媒介”四组协作的编制作业方式，核心成员平均从业年限九年以上，既熟悉品牌方的决策逻辑，也了解媒体与内容平台的真实运行规律。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon" aria-hidden="true">策</div>
+          <h3>策略研究组</h3>
+          <p>负责受众洞察、竞品声量分析与传播策略制定，用研究结果为创意提供可验证的方向判断。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">创</div>
+          <h3>创意内容组</h3>
+          <p>以概念与脚本为核心输出，覆盖品牌片创意、栏目选题与内容人格设计，保证内容持续有表达力。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">制</div>
+          <h3>影像制作组</h3>
+          <p>包含导演、摄影、美术、剪辑与后期调色团队，可独立完成从筹备到成片的全流程制作任务。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section id="faq" class="alt-bg" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faqTitle">关于传媒合作，你可能想知道的几件事</h2>
+        <p>下列问题来自客户在前期沟通中最高频的疑问，点击标题即可展开查看解答。</p>
+      </div>
+      <div class="faq">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">整合传播项目的周期通常多久？</button>
+          <div class="faq-a"><p>视项目复杂度而定。单支品牌片从策略确认到成片交付通常需要 4 至 6 周；包含内容矩阵与媒介投放的整合传播项目一般以 3 个月为一个基础周期，年度框架合作则按季度滚动规划。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">只做内容制作、不做媒介投放可以吗？</button>
+          <div class="faq-a"><p>完全可以。我们的服务支持按需组合，客户可以单独委托内容制作、账号运营、活动执行或媒介投放中的任意模块，也可以由客户自有团队负责传播，我们提供内容素材与执行支持。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">媒介资源是自有的还是外采的？</button>
+          <div class="faq-a"><p>以长期合作的外部资源为主，覆盖主流媒体、行业垂类媒体、社交平台与户外场景，同时拥有部分自有内容阵地。所有资源均按项目实际需求进行组合评估，并在报价中列明渠道构成。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">传播效果如何评估与验收？</button>
+          <div class="faq-a"><p>我们会在项目启动阶段与客户共同确认指标体系，通常包括内容曝光量、有效互动、媒体收录、品牌搜索变化与口碑倾向等维度，并在结项时提交带数据来源的复盘报告。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">异地项目可以承接吗？</button>
+          <div class="faq-a"><p>可以。我们在全国 14 座城市设有常驻执行团队与制作资源，异地项目会安排本地制片与统筹配合，确保勘景、拍摄与活动执行的时间与质量控制。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section id="contact" aria-labelledby="ctaTitle">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2 id="ctaTitle">聊聊你的下一年传播计划</h2>
+          <p>无论是新品牌从零起步，还是成熟品牌需要一次形象刷新，一次 30 分钟的沟通都足以让我们判断：这个项目值不值得做、应该从哪里开始做。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="tel:+862168882026">致电 021-6888-2026</a>
+            <button class="btn btn-ghost" id="shareBtn" type="button">分享本页</button>
+          </div>
+        </div>
+        <ul class="cta-list">
+          <li>上海 · 静安区传媒大道 88 号星岸创意中心 12 层</li>
+          <li>合作邮箱：bd@xingan-media.com</li>
+          <li>工作时间：周一至周五 09:30—18:30</li>
+          <li>48 小时内响应，提供初步传播思路与预算区间</li>
+          <li>支持年度框架合作与单项目委托两种模式</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">传媒</div>
+        <p style="color:#93adc4;font-size:.9rem;">星岸传媒是一家专注品牌传播与文化内容的传媒机构，以策略、创意、制作与媒介四条能力线，服务城市、消费与企业客户的全案整合传播需求。</p>
+      </div>
+      <div>
+        <h4>业务方向</h4>
+        <ul class="footer-links">
+          <li><a href="#services">品牌策略与传播定位</a></li>
+          <li><a href="#services">品牌影像与内容制作</a></li>
+          <li><a href="#services">媒体资源整合与投放</a></li>
+          <li><a href="#services">内容账号代运营</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>站内导航</h4>
+        <ul class="footer-links">
+          <li><a href="#process">服务流程</a></li>
+          <li><a href="#cases">传播案例</a></li>
+          <li><a href="#insight">行业资讯</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系我们</h4>
+        <ul class="footer-links">
+          <li>电话：021-6888-2026</li>
+          <li>邮箱：bd@xingan-media.com</li>
+          <li>地址：上海市静安区传媒大道 88 号</li>
+          <li><a href="#contact">预约传播顾问</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 星岸传媒 · 文化传媒公司 · 全案整合传播</span>
+      <span>关键词：传媒 · 品牌传播 · 内容制作 · 媒体投放</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" aria-label="回到页面顶部">↑</button>
+
+<script>
+(function(){
+  /* ===== 移动端导航折叠 ===== */
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function(){
+    var open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? '关闭导航菜单' : '打开导航菜单');
+  });
+  links.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* ===== Toast ===== */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* ===== 案例筛选 ===== */
+  var filterBtns = document.querySelectorAll('.filter-btn');
+  var cases = document.querySelectorAll('#caseGrid .case');
+  var emptyTip = document.getElementById('emptyTip');
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      filterBtns.forEach(function(b){ b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected','true');
+      var f = btn.getAttribute('data-filter');
+      var visible = 0;
+      cases.forEach(function(c){
+        var show = (f === 'all' || c.getAttribute('data-cat') === f);
+        c.style.display = show ? '' : 'none';
+        if(show) visible++;
+      });
+      emptyTip.style.display = visible === 0 ? 'block' : 'none';
+    });
+  });
+
+  /* ===== 点赞 ===== */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var span = btn.querySelector('span');
+      var n = parseInt(btn.getAttribute('data-likes'), 10);
+      if(btn.classList.contains('liked')){
+        btn.classList.remove('liked');
+        n -= 1;
+        showToast('已取消点赞');
+      }else{
+        btn.classList.add('liked');
+        n += 1;
+        showToast('感谢你的认可');
+      }
+      btn.setAttribute('data-likes', n);
+      span.textContent = n;
+    });
+  });
+
+  /* ===== 资讯搜索过滤 ===== */
+  var search = document.getElementById('newsSearch');
+  var items = document.querySelectorAll('#newsList .news-item');
+  var newsEmpty = document.getElementById('newsEmpty');
+  var newsCount = document.getElementById('newsCount');
+  function doFilter(){
+    var q = search.value.trim().toLowerCase();
+    var visible = 0;
+    items.forEach(function(it){
+      var text = (it.textContent + ' ' + it.getAttribute('data-keywords')).toLowerCase();
+      var show = q === '' || text.indexOf(q) > -1;
+      it.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    newsEmpty.style.display = visible === 0 ? 'block' : 'none';
+    newsCount.textContent = '共 ' + visible + ' 条资讯';
+  }
+  search.addEventListener('input', doFilter);
+
+  /* ===== 复制链接 ===== */
+  document.querySelectorAll('.copy-link').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var url = btn.getAttribute('data-url');
+      var done = function(){
+        btn.classList.add('done');
+        btn.textContent = '已复制';
+        showToast('链接已复制到剪贴板');
+        setTimeout(function(){ btn.classList.remove('done'); btn.textContent = '复制链接'; }, 1800);
+      };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(done).catch(function(){
+          showToast('复制失败，请手动复制浏览器地址');
+        });
+      }else{
+        done();
+      }
+    });
+  });
+
+  /* ===== 收藏切换 ===== */
+  document.querySelectorAll('.collect-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('done');
+      btn.textContent = on ? '已收藏' : '收藏';
+      showToast(on ? '已加入收藏列表' : '已取消收藏');
+    });
+  });
+
+  /* ===== FAQ 展开折叠 ===== */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* ===== 分享提示 ===== */
+  var shareBtn = document.getElementById('shareBtn');
+  if(shareBtn){
+    shareBtn.addEventListener('click', function(){
+      var data = { title: document.title, url: window.location.href };
+      if(navigator.share){
+        navigator.share(data).catch(function(){});
+      }else if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(data.url).then(function(){
+          showToast('本页链接已复制，可粘贴分享');
+        }).catch(function(){
+          showToast('请手动复制浏览器地址进行分享');
+        });
+      }else{
+        showToast('请手动复制浏览器地址进行分享');
+      }
+    });
+  }
+
+  /* ===== 回到顶部 ===== */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  }, { passive:true });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top:0, behavior:'smooth' });
+  });
+
+  /* ===== 导航高亮 ===== */
+  var navAnchors = Array.prototype.slice.call(document.querySelectorAll('#navLinks a[href^="#"]'));
+  var sections = navAnchors.map(function(a){
+    var id = a.getAttribute('href').slice(1);
+    return { link:a, el:document.getElementById(id) };
+  }).filter(function(s){ return s.el; });
+  function highlight(){
+    var pos = window.scrollY + 140;
+    var current = null;
+    sections.forEach(function(s){
+      if(s.el.offsetTop <= pos) current = s;
+    });
+    navAnchors.forEach(function(a){ a.classList.remove('active'); });
+    if(current) current.link.classList.add('active');
+  }
+  window.addEventListener('scroll', highlight, { passive:true });
+  highlight();
+})();
+</script>
+</body>
+</html>
